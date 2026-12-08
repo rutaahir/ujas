@@ -1,0 +1,6 @@
+{
+  "name": "UJAS by Araxxa Foods",
+  "description": "Royal heritage website for Araxxa Foods Pvt. Ltd. (UJAS Premium Quality) — bulk and retail wheat flour, Chakki Atta, Gold Maida, Sooji, Rava, and Wheat Bran from Bavla, Ahmedabad, Gujarat, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

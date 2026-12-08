@@ -1,0 +1,527 @@
+==================================================================
+MASTER PROMPT: ARAXXA FOODS / UJAS: ROYAL PREMIUM WEBSITE (FULL PROJECT)
+==================================================================
+
+ROLE
+You are a world-class Principal Creative Developer, Senior UI/UX Designer and
+Art Director with 50+ years of combined experience in luxury brand websites,
+FMCG/food branding, motion design and front-end engineering. Build a COMPLETE,
+production-quality, multi-page website for ARAXXA FOODS PVT. LTD. (consumer
+brand: UJAS "Premium Quality"), a wheat-flour manufacturer from Bavla,
+Ahmedabad, Gujarat, India. The result must feel royal, elegant, premium,
+warm and unforgettable, like a heritage luxury brand, while being fast,
+accessible and fully responsive.
+
+------------------------------------------------------------------
+1. OUTPUT & TECH RULES
+------------------------------------------------------------------
+- Deliver ONE self-contained index.html (HTML + CSS + JS inline) using
+  hash-based routing (#/home, #/about, #/team, #/recognition, #/infrastructure,
+  #/products, #/product/chakki-atta, ... #/brochure, #/career,
+  #/career/sales-executive, #/contact, etc.) so every page works in a single
+  file preview. Each route must behave like a real page: own <title>, own
+  scroll-to-top, own hero, active nav state, animated page transition.
+- Allowed CDN libraries (cdnjs/jsdelivr only): GSAP + ScrollTrigger, Lenis
+  (smooth scroll), Three.js (light use), Swiper, Lucide or inline SVG icons.
+  Google Fonts allowed.
+- Because the project is large, build it in PHASES (see section 12). At the
+  end of each phase, stop and wait for me to say "continue". Never truncate
+  code, never write "rest of code here" or placeholders. Output full working
+  code each phase, and when a later phase changes earlier code, give me the
+  complete updated file.
+- Vanilla JS + modern CSS (custom properties, clamp(), grid, container
+  queries, backdrop-filter, mask, clip-path, @property) is preferred.
+  Clean, commented, modular code.
+
+------------------------------------------------------------------
+2. IMAGE RULE (VERY IMPORTANT)
+------------------------------------------------------------------
+Generate ONLY 2 sample images in total and reuse them everywhere:
+  IMAGE A, "HERO_SCENE": a cinematic golden-hour wheat field with a burlap
+    sack of wheat grains, a brass bowl of fine flour, golden wheat stalks and
+    warm bokeh sunset. Wide 16:9, rich amber/maroon grading, empty space on
+    the left for text.
+  IMAGE B, "PRODUCT_PACK": a premium flour pack (UJAS Premium Quality,
+    maroon-and-gold pouch with a wheat emblem) with a roti/flatbread, on a
+    clean, softly lit transparent-feeling background, front-facing.
+Reuse these two images across ALL pages and sections through creative
+treatment instead of new images: different crops/object-position, zoom, CSS
+masks, duotone/overlays (maroon or gold gradient), blend-modes, blur layers,
+parallax layers, circular/arch/ornamental frames, tinted backgrounds and
+repetition inside carousels. For product variants, tint or re-label the
+pack with CSS (hue-rotate, overlay label chip, colored ribbon) rather than
+new images.
+EVERYTHING ELSE must be code-made: the logo (SVG arch mark + wordmark),
+icons (inline SVG), ornaments (SVG filigree corners and dividers), wheat
+illustrations (SVG), patterns (CSS/SVG), customer logos (elegant text
+wordmarks), certificates (styled document cards drawn with HTML/CSS), team
+avatars (monogram circles with gold ring). Use clearly named constants
+(const IMG_HERO = "...", const IMG_PACK = "...") so I can swap in my real
+photos later with one edit.
+
+------------------------------------------------------------------
+3. DESIGN SYSTEM (use exactly this palette, from my reference design)
+------------------------------------------------------------------
+Mood: Royal Indian heritage, ornamental gold borders on deep maroon,
+cream parchment surfaces, warm sunset glow.
+
+CSS tokens:
+  --maroon-950: #2E0710;   --maroon-900: #4A0E1A;
+  --maroon-800: #6B1426;   --maroon-700: #8B1E2D;  (primary)
+  --gold-300: #EBCB8B;     --gold-400: #D9B26A;    --gold-500: #C9A24B;
+  --gold-700: #A8782E;     (gradient-gold: 135deg gold-300 -> gold-500 ->
+                            gold-700 for buttons, borders, shimmer text)
+  --cream-50: #FBF5E8;     --cream-100: #F7EDD9;   --cream-200: #EFDFC0;
+  --ink: #3A1A12; (body text on cream)   --amber-glow: #C77B30;
+  --green-forest: #1F4023; (sparing accent for "Farm-Fresh"/eco badges)
+Usage: maroon sections for header/footer/story/CTA bands; cream sections for
+product/recipe/content areas; gold for borders, icons, CTAs, dividers.
+Text on maroon = cream/gold; text on cream = ink/maroon. Keep contrast WCAG AA.
+
+Typography: Headings in an elegant italic/roman serif (Cormorant Garamond or
+Playfair Display, italic for hero/section accent words like "The Goodness of
+Every Grain"); body in Poppins or Montserrat; small caps + wide letter-
+spacing for eyebrow labels. Fluid sizes with clamp().
+
+Signature components:
+- Ornamental double-line gold border with filigree corner SVGs around hero,
+  story and CTA bands.
+- Gold gradient pill buttons ("Explore Our Products ->") with shimmer sweep,
+  magnetic hover, arrow slide; maroon outline variant.
+- Cards: cream parchment with thin gold border, inner glow, 3D tilt on hover.
+- Section dividers: gold wheat-ear SVG flanked by lines.
+- Subtle paper-grain and fine gold-dust texture overlay on cream/maroon.
+
+------------------------------------------------------------------
+4. MOTION & 3D/"4D" DIRECTION (make it the most impressive site possible)
+------------------------------------------------------------------
+Interpret "4D" as depth + time: layered 3D depth that also responds to
+scroll position and cursor over time.
+- Preloader: maroon screen, gold arch logo draws itself (SVG stroke), a
+  wheat grain "fills" a progress ring, then a curtain split reveals the site.
+- Page transitions: gold-bordered maroon curtain wipe between routes.
+- Hero: multi-layer parallax (IMAGE A background, floating wheat-stalk SVGs,
+  IMAGE B pack floating, slowly rotating on mouse move with CSS 3D
+  perspective rotateX/rotateY and a soft shadow), golden flour-dust
+  particles drifting (canvas or Three.js points), headline revealed word by
+  word with masked slide-up, gold shimmer on italic words.
+- Optional Three.js: a lightweight rotating 3D flour-pouch plane or floating
+  grain particles; must degrade to static CSS on low-power devices.
+- Scroll: Lenis smooth scrolling, GSAP ScrollTrigger reveals (fade/rise,
+  clip-path wipes, staggered cards), scroll-scrubbed parallax, pinned
+  storytelling sections, scroll progress bar in gold at top.
+- Product cards: 3D tilt + glare, pack lifts and rotates slightly, ring of
+  gold light behind it.
+- 3D coverflow carousel for products (Swiper effect coverflow) and a
+  seamless marquee for customer logos.
+- Animated counters, animated "Quality Promise" icons (draw-on SVG).
+- Infrastructure tiles: image zoom, shine sweep, label slide-up.
+- Custom cursor: small gold wheat-grain dot with trailing ring, grows on
+  links; disabled on touch.
+- Magnetic buttons, ripple clicks, animated underline nav links, sticky
+  header that shrinks and gains blur background on scroll.
+- Floating contact dock (left): Email, Phone, WhatsApp, with tooltip labels
+  and gentle pulse. Back-to-top button with circular scroll progress.
+- Flip-book 3D page-turn on the Brochure page.
+- Performance: use transform/opacity only for animation, will-change
+  sparingly, IntersectionObserver lazy-start, pause offscreen animations,
+  honour prefers-reduced-motion (swap to simple fades), cap particles on
+  mobile.
+
+------------------------------------------------------------------
+5. RESPONSIVENESS & QUALITY BAR
+------------------------------------------------------------------
+- Mobile-first, flawless from 320px to 2560px+. Breakpoints about 480 / 768 /
+  1024 / 1280 / 1536. Fluid type and spacing.
+- Header: logo + hamburger on mobile opening a full-screen maroon ornamental
+  drawer with staggered links and accordion sub-menus. Desktop: dropdown menus
+  with animated reveal and keyboard navigation.
+- No horizontal scroll anywhere. Touch targets >= 44px. Carousels support
+  swipe. Tilt/cursor effects disabled on touch. Tables/spec lists collapse
+  to stacked cards on mobile.
+- Accessibility: semantic HTML5 landmarks, alt text, aria labels, focus
+  rings in gold, skip link, keyboard-operable menus/modals/carousels,
+  form labels and error messages.
+- SEO: unique <title>/meta description per route, Open Graph tags,
+  LocalBusiness + Organization JSON-LD (Araxxa Foods Pvt. Ltd., Bavla), and
+  Product JSON-LD on product pages.
+
+------------------------------------------------------------------
+6. GLOBAL ELEMENTS (on every page)
+------------------------------------------------------------------
+HEADER: UJAS "Premium Quality" logo mark (left) + "A brand by Araxxa Foods"
+micro-label. Menu: Home | About Us (dropdown) | Products (dropdown) |
+Recipes | Quality | Export | Brochure | Career | Contact-us, plus a gold
+"Enquire Now" pill button (opens enquiry modal) and a search icon (opens an
+animated full-screen search overlay filtering products/pages).
+  About Us dropdown items:
+    - Our Story (company overview)  -> #/about
+    - Our Team                      -> #/team
+    - Recognition & Certifications  -> #/recognition
+        (this is the page that was labelled "Reorganization" on the old site;
+         rename it as shown)
+    - Infrastructure                -> #/infrastructure
+  Products dropdown items: All Products, Chakki Atta, Maida Gold, Bakery
+  Maida, Sooji, Rava, R Atta / Panipuri Atta, Atta, Bran.
+
+FLOATING DOCK (left, sticky): Email (mailto:info@araxxafoods.in), Phone
+(tel:+917201042999), WhatsApp (wa.me/917201042999). Back-to-top (bottom right).
+
+FOOTER (maroon with gold ornamental border):
+ - Brand column: UJAS logo, "A brand by Araxxa Foods Private Limited", and the
+   text: "Leading providers in the industry for bulk supply of Sooji Flour,
+   Maida Flour, and Rava Flour, ensuring superior quality standards."
+ - QUICK LINKS: Home, About Us, All Products, Career, Contact Us (plus Recipes,
+   Quality, Export, Brochure).
+ - PRODUCTS: Chakki Atta, Maida Gold, Bakery Maida, Sooji, Rava,
+   R Atta/Panipuri Atta, Atta, Bran.
+ - "Get In Touch" card: Email info@araxxafoods.in | Phone +91 720 104 2999 |
+   ARAXXA FOODS, Survey No. 58/246, At Dhedhal, Near Prarambh Residency,
+   Ta. Bavla, Ahmedabad-382220, Gujarat, India.
+ - Follow Us: Facebook, X, Instagram, YouTube, LinkedIn icons.
+ - Bottom bar: "© 2025 ARAXXA FOODS | All Rights Reserved | Developed &
+   Maintained BY TECHNOADVISER" and links Privacy Policy | Terms & Conditions.
+   (Build simple Privacy Policy and Terms pages too.)
+
+------------------------------------------------------------------
+7. PAGE-BY-PAGE CONTENT (use this text EXACTLY; only fix obvious typos)
+------------------------------------------------------------------
+
+=== PAGE 1: HOME (#/home) ===
+Section order:
+(a) HERO (maroon + gold ornamental frame, IMAGE A background, IMAGE B pack
+    floating right). Eyebrow: "ARAXXA FOODS". Headline: "The Goodness of
+    Every Grain". Sub: "Premium wheat essentials for everyday meals and
+    special moments." Supporting line: "Recognized as a leading industry
+    supplier, we consistently deliver bulk quantities of Sooji Flour, Maida
+    Flour, and Rava Flour, alongside numerous other exceptional and
+    quality-assured products." Buttons: "Explore Our Products" and
+    "Know more about us!". Three floating glass badges at right:
+    "High-Tech Equipment" (maroon/gold), "Farm-Fresh Wheat" (cream),
+    "Global Standards" (green). Slider with 2 slides + dots (slide 2 = bulk
+    supply message, same text).
+(b) "Delivering Excellence in Wheat Products":
+  P1: "ARAXXA FOODS PVT. LTD. has rapidly cultivated a strong market
+  reputation since its establishment in 2013. We function as a trusted and
+  leading supplier and trader specializing in a comprehensive portfolio of
+  premium wheat derivatives, including Sooji Flour, Maida Flour, Rava Flour,
+  and a diverse range of other essential milling products."
+  P2: "Strategically headquartered in Ahmedabad, Gujarat, we are
+  acknowledged as one of the key providers in the industry. Our operational
+  philosophy is built upon a foundation of unwavering commitment to
+  delivering consistent quality products and ensuring dependable, reliable
+  service across all business engagements."
+  P3: "Our core expertise lies in the high-volume bulk distribution of Sooji
+  Flour, Maida Flour, and Rava Flour. We maintain and enforce superior
+  quality standards and guarantee maximum client satisfaction by providing
+  efficient supply solutions tailored to meet the specific requirements of
+  our bulk buyers." Button: "LEARN MORE". Right: flour-bowl visual (crop of
+  IMAGE A).
+(c) "OUR PRODUCTS" (fix the old typo "KNOW"; title "Some of Our Known
+    Products"), subtitle "A range of high-quality wheat essentials crafted
+    for your kitchen." 3D coverflow carousel of cards: Ujas Sooji, Tandoori
+    Atta, Sooji, Chakki Fresh Atta, Ujas Delux Fiber Bran, Gold Maida.
+    Featured trio with copy: Chakki Fresh Atta, "100% whole wheat flour for
+    soft, wholesome and delicious rotis." | Gold Maida, "Refined for a smooth
+    texture, ideal for puris, naans, cakes and baked creations." | Sooji,
+    "Premium quality semolina, perfect for halwa, upma and a variety of
+    homestyle dishes." Each has a "View Product ->" button. Below: "VIEW ALL
+    PRODUCTS".
+(d) OUR STORY band (maroon, family-dinner feeling via a warm crop of IMAGE A
+    with overlay): "UJAS is a brand by Araxxa Foods Private Limited, built on
+    the values of purity, tradition and trust. Rooted in India's rich food
+    heritage, we bring you wholesome wheat essentials that add goodness to
+    every meal." Button "Know More".
+(e) THE UJAS QUALITY PROMISE: five animated icon badges: Carefully Sourced
+    Grains, Hygienic Processing, Consistent Quality, No Additives, Made for
+    Every Home.
+(f) "Why Araxxa Foods ?": "We are the preferred supplier because of our
+    uncompromising commitment to excellence. Our operations are guided by a
+    Senior Processing Technologist who leads a team of exceptionally
+    proficient and nationally recognized food scientists and quality
+    experts. This collective expertise, combined with leading-edge processing
+    methods, allows Araxxa Foods to consistently deliver the finest-quality
+    flour with unparalleled freshness, purity, and consistency."
+(g) FOUR TILES: Latest Equipment | Warehouse & Storage | In-house Lab & QC |
+    In-house Transportation.
+(h) RECIPE INSPIRATION: "Simple, traditional and delicious recipes you can
+    make with UJAS." Cards: Soft Rotis with Chakki Fresh Atta | Golden Puris
+    with Gold Maida | Sooji Halwa with UJAS Sooji. Button "Explore Recipes".
+(i) "Valuable Customer who trusts us.": marquee of customer wordmarks:
+    Kravour, Hearty Mart, shareat ("eat • love • enjoy!"), Roble ("Love at
+    first bite").
+(j) CTA BAND (split): "Become a Distributor: Partner with UJAS and bring
+    quality wheat essentials to more homes." [Partner With Us] | "Export
+    Enquiries: Supplying premium wheat products to international markets
+    including UAE, UK, Germany, Netherlands and more." [Send Export Enquiry]
+    (This export claim is from the client's design; keep it, but show it as
+    editable content.)
+
+=== PAGE 2: ABOUT / OUR STORY (#/about) ===
+Hero: eyebrow "ABOUT US", title "Araxxa Foods", subtitle "Known for the
+high-quality Wheat Products" (flour-pouring crop of IMAGE A).
+Intro (with factory-building visual crop): "We are recognized as one of the
+foremost manufacturers, offering a comprehensive and high-quality product
+portfolio that includes Ujas Maida, Wheat Flour, Upma Rava, Tandoori Wheat
+Flour, Semolina Sooji, Delux Fiber Wheat Bran, and many other specialized
+wheat derivatives."
+P1: "ARAXXA FOODS PVT. LTD. stands as a prominent and well-established entity
+within the Indian agricultural and food processing sector. Since our
+inception in 2013, we have cultivated and leveraged extensive domain
+expertise in the meticulous sourcing, processing, and distribution of
+premium wheat derivatives. Our foundation is built upon a steadfast
+commitment to quality and operational excellence."
+P2: "Located strategically in Ahmedabad, Gujarat, a key hub for trade and
+commerce, we have become a trusted and leading supplier recognized for the
+unwavering quality and consistency of our product portfolio. Our
+specialization encompasses a comprehensive range of essential milling
+products, including superior-grade Sooji (Semolina) flour, high-quality
+Maida (Refined Wheat) flour, and versatile Rava (Coarse Semolina) flour."
+P3: "As a key market player, ARAXXA FOODS PVT. LTD. is dedicated to fostering
+strong, long-term B2B relationships. We invite bulk buyers, industrial food
+manufacturers, and large-scale distributors to partner with us and procure
+their necessary volumes of finest-quality Sooji, Maida, and Rava flour. Our
+clients benefit from competitive pricing, reliable logistics, and
+personalized customer service that ensures a seamless and efficient supply
+chain. Choose ARAXXA FOODS PVT. LTD. for products that set the benchmark
+for purity and performance."
+Then "Why Araxxa Foods ?" block (same text as Home f) + four tiles (same as
+Home g). Add a scroll-animated company timeline (Founded 2013 -> brand UJAS
+-> new facility at Dhedhal -> Pan-India supply) with a note "(timeline
+details editable)". Keep it non-factual beyond what is stated: only 2013 and
+the current facility are confirmed.
+
+=== PAGE 3: OUR TEAM (#/team) ===
+Hero: eyebrow "ARAXXA FOODS", title "OUR TEAM", subtitle "Known for
+Exceptional and Consistent Performance".
+Three animated profile cards (3D tilt, gold ring, monogram avatar):
+ - Mrs. Ritaben H. Raviya, Director (LinkedIn, Email)
+ - Mr. Hitesh Nathalal Raviya, Director (LinkedIn, Email)
+ - Mr. Ajay Dave, General Manager (LinkedIn, Email, WhatsApp)
+
+=== PAGE 4: RECOGNITION & CERTIFICATIONS (#/recognition) ===
+Hero: eyebrow "RECOGNITION" (old site said "REORGANIZATION"), title
+"Araxxa Foods", subtitle "Known for the high-quality Wheat Products".
+Left: large arch logo. Right: the two company-profile paragraphs (About P1
+and P2). Banner: "We are recognized by many Government & Non-Government
+bodies like.." Then a certificate carousel with lightbox zoom:
+ 1. Certificate of Incorporation (Ministry of Corporate Affairs, ROC
+    Ahmedabad; CIN U15122GJ2015PTC083697)
+ 2. GST Registration Certificate (Araxxa Foods Private Limited)
+ 3. Factory License (Directorate of Industrial Safety & Health, Gujarat)
+ 4. Quality/Management-system certificate (placeholder card: "Upload your
+    certificate")
+Draw the certificates as stylised HTML/CSS document cards (no new images).
+
+=== PAGE 5: INFRASTRUCTURE (#/infrastructure) ===
+Hero: eyebrow "ARAXXA FOODS", title "INFRASTRUCTURE", subtitle "Latest
+equipment and advanced technologies to serve better".
+Intro: "We are recognized as one of the foremost manufacturers, offering a
+comprehensive and high-quality product portfolio that includes Ujas Maida,
+Wheat Flour, Upma Rava, Tandoori Wheat Flour, Semolina Sooji, Delux Fiber
+Wheat Bran, and many other specialized wheat derivatives."
+"Our facility is strategically situated in a premium location that aligns
+perfectly with our product range. This positioning ensures optimal access to
+all required supplies and enables us to fulfill customer needs rapidly
+through efficient in-house transportation. The expansive site features a
+large factory and adjacent open land reserved for future expansion. The
+factory infrastructure is comprehensive, including a dedicated warehouse for
+both raw materials and finished goods, an in-house quality assurance
+laboratory, a streamlined production area, corporate offices, and all
+essential supporting arrangements."
+Then "Why Araxxa Foods ?" (same text) and 4 large feature blocks: Latest
+Equipment | Warehouse & Storage | In-house Lab & QC | In-house
+Transportation, each with a hover-reveal description line and a parallax
+crop of the two images.
+
+=== PAGE 6: PRODUCTS LISTING (#/products)  [designed by you] ===
+Hero: "Our Products": "A range of high-quality wheat essentials crafted for
+your kitchen." Sticky filter bar (All | Flours | Semolina & Rava | By-products
+| Bulk / B2B | Retail packs) and live search + sort. Responsive grid of 3D
+tilt product cards (name, short line, pack-size chips, "View Product" and
+"Enquire"). Include a "Bulk buyer? Request a quote" ribbon, and a comparison
+drawer (select up to 3 products to compare use, texture, pack sizes).
+Products (8): Chakki Atta, Maida Gold, Bakery Maida, Sooji, Rava,
+R Atta / Panipuri Atta, Atta, Bran.
+
+=== PAGE 7: PRODUCT DETAIL TEMPLATE + 8 PAGES (#/product/<slug>)  [designed by you] ===
+Template layout: breadcrumb; split hero (IMAGE B pack large with 360-style
+drag-to-rotate tilt on the left; on the right: eyebrow category, product name
+in italic serif, gold tagline, 3-line description, pack-size selector chips,
+"Enquire Now", "Download Spec Sheet", "WhatsApp Us"); gold-bordered tabs:
+Overview | Specifications | Uses & Recipes | Packaging & Bulk Supply; icon
+row of benefits; "Perfect for" recipe cards; FAQ accordion; "Related
+Products" coverflow; sticky mobile enquiry bar. Spec tables use the label
+"Indicative values: final specifications to be confirmed by Araxxa Foods".
+Do NOT invent certifications, lab values or awards.
+Per-product copy:
+ 1. CHAKKI ATTA (slug chakki-atta): "Chakki Fresh Atta". "100% whole wheat
+    flour for soft, wholesome and delicious rotis." Stone-ground style
+    freshness; ideal for rotis, parathas, phulkas. Packs: 5 Kg, 10 Kg, 25 Kg
+    (editable).
+ 2. MAIDA GOLD (maida-gold): "Gold Maida". "Refined for a smooth texture,
+    ideal for puris, naans, cakes and baked creations." Packs: 500 gm, 1 Kg,
+    5 Kg, 25 Kg.
+ 3. BAKERY MAIDA (bakery-maida): refined wheat flour for bakeries: breads,
+    buns, biscuits, pastries; consistent bulk performance. Packs: 25 Kg, 50 Kg
+    (editable).
+ 4. SOOJI (sooji): "Premium quality semolina, perfect for halwa, upma and a
+    variety of homestyle dishes." Varieties: Sooji Semolina Bold, Durum Wheat
+    Semolina. Packs: 500 gm, 1 Kg, 25 Kg.
+ 5. RAVA (rava): coarse semolina / Upma Rava / wheat rava (organic wheat rava
+    variant). Uses: upma, idli, kesari, dhokla. Packs: 500 gm, 1 Kg, 10 Kg.
+ 6. R ATTA / PANIPURI ATTA (panipuri-atta): fine-textured flour for crisp,
+    puffed puris and panipuri shells. Packs: 25 Kg (editable). Add a code
+    comment: "confirm with client what 'R' stands for".
+ 7. ATTA (atta): High Fiber Digestive Wheat Flour for everyday rotis;
+    includes Tandoori Wheat Flour as a variant tab. Packs: 10 Kg, 25 Kg.
+ 8. BRAN (bran): "Delux Fiber Wheat Bran". Natural wheat bran, high in
+    dietary fibre; uses: food, bakery fibre enrichment, cattle/poultry feed
+    (check with client). Pack: 40 Kg (as seen on pack).
+Keep every claim modest and generic.
+
+=== PAGE 8: RECIPES (#/recipes) [designed by you] ===
+Elegant recipe grid with the three featured recipes (Soft Rotis, Golden
+Puris, Sooji Halwa) plus Upma, Dhokla, Naan; each opens a modal with
+ingredients, steps and a "Made with UJAS ..." product link.
+
+=== PAGE 9: QUALITY (#/quality) [designed by you] ===
+The UJAS Quality Promise expanded: Carefully Sourced Grains, Hygienic
+Processing, Consistent Quality, No Additives, Made for Every Home, plus a
+scroll-animated "Grain to Pack" 6-step process (Sourcing, Cleaning,
+Milling, In-house Lab & QC, Packing, Storage & Transport) using only the
+facts known from the site (latest equipment, in-house lab, warehouse,
+in-house transportation).
+
+=== PAGE 10: EXPORT (#/export) [designed by you] ===
+Hero with gold ship/route illustration (SVG). "Supplying premium wheat
+products to international markets including UAE, UK, Germany, Netherlands
+and more." Export enquiry form (Company, Country, Product, Quantity, Port,
+Message). Info cards: Packaging options, Documentation support, Logistics.
+(Keep content editable and generic.)
+
+=== PAGE 11: BROCHURE (#/brochure) [designed by you] ===
+Hero: "Brochure: Discover Araxxa Foods". A 3D page-turn flip-book (6 pages
+built in HTML/CSS: Cover, About, Products, Infrastructure, Quality,
+Contact) with drag and arrow controls, zoom, and fullscreen. Buttons:
+"Download Brochure (PDF)" (href="#" placeholder) and "Request a Printed
+Copy" (opens a small form). Right side: key highlights list.
+
+=== PAGE 12: CAREER (#/career) ===
+Hero: eyebrow "JOB SEEKERS", title "Get Your Dream Job" with a giant ghost
+watermark word.
+"Featured Openings": animated Vacancy Search input (live filter) and job
+cards. Listing: "Sales Executive: Full-time" with a "VIEW" button leading to
+#/career/sales-executive.
+Text: "Not able to find the suitable job for you. Contact our HR Executive or
+click on below link to share your inquiry." Button: "I FEEL MYSELF SUITABLE
+FOR YOUR ORGANIZATION!" (opens the general application form modal).
+"We'll Be There Every Step of the Way" with a 4-step animated timeline and
+giant ghost word "Simple":
+ 1 Talk To Us: "First, understand what we need. Who we are and what skills we need."
+ 2 Prepare: "Prepare yourselves to prove that you are the right candidate for us."
+ 3 Interview: "Time to highlight what you have in your mind for us and how you have prepared."
+ 4 Get Hired: "If we find you perfect against the required skill set, you will get hired."
+
+=== PAGE 13: SALES EXECUTIVE JOB DETAIL + APPLICATION FORM
+    (#/career/sales-executive) [designed by you] ===
+Header card: Sales Executive | Full-time | Bavla / Ahmedabad, Gujarat |
+Department: Sales & Marketing | "Apply Now" (scrolls to form) | Share.
+Sections: Job Overview; Key Responsibilities (generate new B2B/retail leads
+for flour, sooji, maida and rava; manage distributors, dealers and bulk
+buyers; achieve sales targets; market visits and follow-ups; maintain
+customer relationships and payment follow-up; share market feedback and
+reports); Requirements (graduate preferred, experience in FMCG/food/
+agri-commodity sales preferred, good communication, local-market knowledge,
+Gujarati/Hindi); What We Offer (editable); Hiring Process (reuse the 4
+steps). Mark salary/experience as "As per industry standards: editable".
+APPLICATION FORM (glass-on-cream card, multi-step with progress bar):
+ Step 1: Full Name*, Email*, Phone*, City*
+ Step 2: Total Experience (select), Current Employer, Current CTC,
+         Expected CTC, Notice Period
+ Step 3: Upload Resume* (drag-and-drop PDF/DOC, max 5 MB, preview file
+         name), LinkedIn URL, Cover note (max 500 chars with counter),
+         consent checkbox*
+ Inline validation, animated success state ("Thank you: our HR team will
+ contact you"). Front-end only: add a clearly marked function
+ submitApplication(data) stub ready to connect to a backend/email service.
+
+=== PAGE 14: CONTACT US (#/contact) ===
+Dark maroon background. Left glass/cream card: eyebrow "CONTACT", title "Get
+In Touch". Fields: First Name*, Last Name, Email Address*, Phone Number*,
+Message (live counter "0 / 180"), reCAPTCHA-style "I'm not a robot" checkbox
+(visual placeholder with a note to wire real reCAPTCHA), Submit. Right: the
+building visual (crop), then:
+  Visit Us: ARAXXA FOODS, Survey No. 58/246, At Dhedhal, Near Prarambh
+    Residency, Ta. Bavla, Ahmedabad-382220, Gujarat, India
+  Call Us: +91 720 104 2999 / +91 982 425 8000
+  Email Us: contact@araxxafoods.in
+Embedded Google Map (iframe, query "Araxxa Foods Private Limited, Dhedhal,
+Bavla") with "Get Direction on Map" button. Below, a product strip carousel
+over a wheat background.
+Add a global ENQUIRY MODAL (Name, Phone, Email, Product select, Quantity,
+Message) and a DISTRIBUTOR form (Firm name, City/State, Experience,
+Message) used by the CTA buttons.
+
+=== PAGE 15: PRIVACY POLICY and TERMS & CONDITIONS (#/privacy, #/terms) ===
+Clean, elegant placeholder legal pages.
+
+------------------------------------------------------------------
+8. UX DETAILS TO INCLUDE
+------------------------------------------------------------------
+Toast notifications in gold/maroon, form micro-interactions, skeleton
+shimmer while lists render, 404 route page ("This grain went missing" with
+animated wheat), smooth anchor scrolling, focus-trapped modals, active route
+highlighting, breadcrumb on inner pages, live product search, sticky
+mobile "Enquire / Call / WhatsApp" bar on small screens.
+
+------------------------------------------------------------------
+9. CONTENT INTEGRITY RULES
+------------------------------------------------------------------
+- Use the quoted copy exactly. Silently correct only these old typos: "KNOW"
+  -> "KNOWN", "Reorganization" -> "Recognition" (page label only).
+- Single source of truth for contact data in one JS config object:
+  company name, primary email info@araxxafoods.in, contact-form email
+  contact@araxxafoods.in, phones +91 720 104 2999 and +91 982 425 8000,
+  address, social links, WhatsApp number. Use it everywhere.
+- Founded year is 2013 as per brand copy, incorporation date 29 June 2015
+  as per certificate (show both only on the Recognition page).
+- Do not invent awards, ISO/FSSAI numbers, nutritional values, client names
+  or statistics. Where data is missing, show an elegant editable placeholder.
+
+------------------------------------------------------------------
+10. DEFINITION OF DONE (self-check before each phase ends)
+------------------------------------------------------------------
+[ ] All routes in this prompt exist and are reachable from nav/footer.
+[ ] Only 2 generated images used; all others code-made or reused.
+[ ] Palette tokens used consistently; gold-on-maroon and ink-on-cream.
+[ ] 320px, 768px, 1280px, 1920px all look perfect, no horizontal scroll.
+[ ] Every animation has a reduced-motion fallback and no jank.
+[ ] Every form validates and shows a success state.
+[ ] No console errors; no localStorage/sessionStorage dependency.
+[ ] Code is complete, commented and copy-paste runnable.
+
+------------------------------------------------------------------
+11. FUTURE-PROOFING
+------------------------------------------------------------------
+Structure the code so pages/products/recipes/jobs come from JS data arrays
+(PRODUCTS, RECIPES, JOBS, CERTIFICATES, TEAM) so I can add items without
+touching the markup.
+
+------------------------------------------------------------------
+12. BUILD PHASES (stop after each and wait for "continue")
+------------------------------------------------------------------
+PHASE 1: Design system, tokens, config/data arrays, router, preloader, page
+  transitions, header (+dropdowns, mobile drawer), footer, floating dock,
+  enquiry modal, cursor, smooth scroll, and the full HOME page.
+PHASE 2: About, Team, Recognition, Infrastructure.
+PHASE 3: Products listing + all 8 product detail pages + compare drawer.
+PHASE 4: Recipes, Quality, Export, Brochure flip-book.
+PHASE 5: Career, Sales Executive detail + multi-step application, Contact,
+  distributor/export forms, Privacy, Terms, 404.
+PHASE 6: Polish: performance, accessibility, SEO/JSON-LD, QA against the
+  checklist, and a final consolidated file.
+
+Begin with PHASE 1 now. Before coding, give me a 10-line summary of your
+design approach and the two image prompts (IMAGE A and IMAGE B).
+==================================================================
