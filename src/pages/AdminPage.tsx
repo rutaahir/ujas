@@ -196,7 +196,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
   const { refreshBootstrap } = useSiteData();
 
   const [token, setToken] = useState<string | null>(() => getAccessToken());
-  const [email, setEmail] = useState('admin@ujasfoods.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -728,8 +728,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                 Sign in to your workspace
               </h2>
               <p className="text-xs text-[#3A1A12]/70 mt-1.5">
-                Demo Admin: <strong className="text-[#4A0E1A]">admin@ujasfoods.com</strong> /{' '}
-                <strong className="text-[#4A0E1A]">Admin@12345</strong>
+                Enter your administrator credentials to continue.
               </p>
             </div>
 
@@ -745,7 +744,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@ujasfoods.com"
+                    placeholder="Enter work email"
                     className="w-full rounded-xl border border-[#D8C3A5] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#2B1014] focus:border-[#8B1E2D] focus:outline-none focus:ring-2 focus:ring-[#8B1E2D]/15 transition-all"
                   />
                 </div>
