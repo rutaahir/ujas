@@ -1585,15 +1585,14 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                 <table className="w-full text-left border-collapse min-w-[920px]">
                   <thead>
                     <tr className="bg-[#FAF6EE] border-b border-[#EAE0CC] text-[11px] font-bold uppercase tracking-wider text-[#6B5449]">
-                      <th className="py-3.5 px-4">Type</th>
-                      <th className="py-3.5 px-4">Name / Applicant</th>
-                      <th className="py-3.5 px-4">Subject / Interest</th>
-                      <th className="py-3.5 px-4">Contact</th>
-                      <th className="py-3.5 px-4">Message / Notes</th>
-                      <th className="py-3.5 px-4 text-center">Document</th>
-                      <th className="py-3.5 px-4">Date</th>
-                      <th className="py-3.5 px-4 text-right">Status</th>
-                      <th className="py-3.5 px-4 text-right">Status &amp; Action</th>
+                      <th className="py-3 px-3">Type</th>
+                      <th className="py-3 px-3">Name / Applicant</th>
+                      <th className="py-3 px-3">Subject / Interest</th>
+                      <th className="py-3 px-3">Contact</th>
+                      <th className="py-3 px-3">Message / Notes</th>
+                      <th className="py-3 px-3 text-center">Doc</th>
+                      <th className="py-3 px-3">Date</th>
+                      <th className="py-3 px-3 text-right">Status &amp; Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F2ECE0] text-xs text-[#3A1A12]">
@@ -1627,22 +1626,8 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                             <td className="py-3.5 px-4 text-[11px] text-[#6B5449] whitespace-nowrap">
                               {e.created_at ? new Date(e.created_at).toLocaleDateString() : '—'}
                             </td>
-                            <td className="py-3.5 px-4 text-right">
-                              <select
-                                value={e.status}
-                                onChange={async (ev) => {
-                                  await ujasApi.updateEnquiry(e.id, { status: ev.target.value });
-                                  onToast('Status updated.');
-                                  loadAll();
-                                }}
-                                className="rounded-xl border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1.5 text-xs font-semibold text-[#4A0E1A]"
-                              >
-                                <option value="new">New</option>
-                                <option value="in_review">In Review</option>
-                                <option value="quoted">Quoted</option>
-                                <option value="closed">Closed</option>
-                              </select>
-                              <div className="inline-flex items-center justify-end gap-2">
+                            <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center justify-end gap-1.5">
                                 <select
                                   value={e.status}
                                   onChange={async (ev) => {
@@ -1650,7 +1635,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                                     onToast('Status updated.');
                                     loadAll();
                                   }}
-                                  className="rounded-xl border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1.5 text-xs font-semibold text-[#4A0E1A]"
+                                  className="rounded-lg border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1 text-[11px] font-semibold text-[#4A0E1A]"
                                 >
                                   <option value="new">New</option>
                                   <option value="in_review">In Review</option>
@@ -1709,22 +1694,8 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                             <td className="py-3.5 px-4 text-[11px] text-[#6B5449] whitespace-nowrap">
                               {d.created_at ? new Date(d.created_at).toLocaleDateString() : '—'}
                             </td>
-                            <td className="py-3.5 px-4 text-right">
-                              <select
-                                value={d.status}
-                                onChange={async (ev) => {
-                                  await ujasApi.updateDistributor(d.id, { status: ev.target.value });
-                                  onToast('Distributor status updated.');
-                                  loadAll();
-                                }}
-                                className="rounded-xl border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1.5 text-xs font-semibold text-[#4A0E1A]"
-                              >
-                                <option value="new">New</option>
-                                <option value="evaluating">Evaluating</option>
-                                <option value="approved">Approved</option>
-                                <option value="rejected">Rejected</option>
-                              </select>
-                              <div className="inline-flex items-center justify-end gap-2">
+                            <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center justify-end gap-1.5">
                                 <select
                                   value={d.status}
                                   onChange={async (ev) => {
@@ -1732,7 +1703,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                                     onToast('Distributor status updated.');
                                     loadAll();
                                   }}
-                                  className="rounded-xl border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1.5 text-xs font-semibold text-[#4A0E1A]"
+                                  className="rounded-lg border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1 text-[11px] font-semibold text-[#4A0E1A]"
                                 >
                                   <option value="new">New</option>
                                   <option value="evaluating">Evaluating</option>
@@ -1815,23 +1786,8 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                               <td className="py-3.5 px-4 text-[11px] text-[#6B5449] whitespace-nowrap">
                                 {j.created_at ? new Date(j.created_at).toLocaleDateString() : '—'}
                               </td>
-                              <td className="py-3.5 px-4 text-right">
-                                <select
-                                  value={j.status}
-                                  onChange={async (ev) => {
-                                    await ujasApi.updateJobApp(j.id, { status: ev.target.value });
-                                    onToast('Application status updated.');
-                                    loadAll();
-                                  }}
-                                  className="rounded-xl border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1.5 text-xs font-semibold text-[#4A0E1A]"
-                                >
-                                  <option value="applied">Applied</option>
-                                  <option value="shortlisted">Shortlisted</option>
-                                  <option value="interview">Interview</option>
-                                  <option value="hired">Hired</option>
-                                  <option value="rejected">Rejected</option>
-                                </select>
-                                <div className="inline-flex items-center justify-end gap-2">
+                              <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                                <div className="inline-flex items-center justify-end gap-1.5">
                                   <select
                                     value={j.status}
                                     onChange={async (ev) => {
@@ -1839,7 +1795,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                                       onToast('Application status updated.');
                                       loadAll();
                                     }}
-                                    className="rounded-xl border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1.5 text-xs font-semibold text-[#4A0E1A]"
+                                    className="rounded-lg border border-[#D8C3A5] bg-[#FAF6EE] px-2.5 py-1 text-[11px] font-semibold text-[#4A0E1A]"
                                   >
                                     <option value="applied">Applied</option>
                                     <option value="shortlisted">Shortlisted</option>
