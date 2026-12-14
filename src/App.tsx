@@ -42,12 +42,16 @@ import { LeadIntakePage } from './pages/LeadIntakePage';
 import { SiteDataProvider } from './context/SiteDataContext';
 import { parseHashRoute, type ParsedRoute } from './utils/appLogic';
 
+function toDisplayPath(path: string): string {
+  return !path || path === '/home' ? '/' : path;
+}
+
 function getInitialRoutePath(): string {
   if (window.location.hash && window.location.hash.startsWith('#/')) {
-    return window.location.hash.slice(1);
+    return toDisplayPath(window.location.hash.slice(1));
   }
   const p = window.location.pathname;
-  return !p || p === '/' ? '/home' : p;
+  return toDisplayPath(p);
 }
 
 export function App() {
@@ -84,15 +88,16 @@ export function App() {
     setEnquiryOpen(true);
   }, []);
 
-  // Clean History API router (no # in URLs) with animated curtain transition
+  // Clean History API router (no # in URLs, root '/' for home) with animated curtain transition
   useEffect(() => {
     const initialPath = getInitialRoutePath();
-    if (window.location.hash || window.location.pathname === '/') {
+    if (window.location.hash || window.location.pathname === '/home') {
       window.history.replaceState(null, '', initialPath);
     }
 
     const applyRoute = (path: string) => {
-      const next = parseHashRoute(path || '/home');
+      const normalized = !path || path === '/' ? '/home' : path;
+      const next = parseHashRoute(normalized);
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
         setRoute(next);
@@ -119,16 +124,17 @@ export function App() {
       if (!href) return;
       if (href.startsWith('#/')) {
         e.preventDefault();
-        const cleanPath = href.slice(1);
+        const cleanPath = toDisplayPath(href.slice(1));
         if (cleanPath !== window.location.pathname) {
           window.history.pushState(null, '', cleanPath);
           applyRoute(cleanPath);
         }
       } else if (href.startsWith('/') && !href.startsWith('/api') && !href.startsWith('/media') && !anchor.hasAttribute('download') && anchor.target !== '_blank') {
         e.preventDefault();
-        if (href !== window.location.pathname) {
-          window.history.pushState(null, '', href);
-          applyRoute(href);
+        const cleanPath = toDisplayPath(href);
+        if (cleanPath !== window.location.pathname) {
+          window.history.pushState(null, '', cleanPath);
+          applyRoute(cleanPath);
         }
       }
     };

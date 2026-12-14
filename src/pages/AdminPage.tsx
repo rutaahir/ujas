@@ -732,7 +732,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
               </p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={handleLogin} autoComplete="off" className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-[#4A0E1A] mb-1.5">
                   Work Email
@@ -741,6 +741,10 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                   <Mail className="w-4 h-4 text-[#8B1E2D]/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="email"
+                    name="ujas-admin-email"
+                    autoComplete="off"
+                    readOnly
+                    onFocus={(e) => e.currentTarget.removeAttribute('readonly')}
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -758,6 +762,10 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                   <Lock className="w-4 h-4 text-[#8B1E2D]/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
+                    name="ujas-admin-pass"
+                    autoComplete="new-password"
+                    readOnly
+                    onFocus={(e) => e.currentTarget.removeAttribute('readonly')}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
