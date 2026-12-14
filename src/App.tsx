@@ -39,6 +39,7 @@ import {
 } from './pages/CareerContactPages';
 import { AdminPage } from './pages/AdminPage';
 import { LeadIntakePage } from './pages/LeadIntakePage';
+import { HomeNewPage } from './pages/HomeNewPage';
 import { SiteDataProvider } from './context/SiteDataContext';
 import { parseHashRoute, type ParsedRoute } from './utils/appLogic';
 
@@ -177,6 +178,13 @@ export function App() {
       case 'home':
         return (
           <HomePage
+            onOpenEnquiry={openEnquiry}
+            onOpenDistributor={() => setDistributorOpen(true)}
+          />
+        );
+      case 'home-new':
+        return (
+          <HomeNewPage
             onOpenEnquiry={openEnquiry}
             onOpenDistributor={() => setDistributorOpen(true)}
           />

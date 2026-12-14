@@ -30,7 +30,7 @@ export const UjasLogo: React.FC<{
           <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-3 border border-[#E2C282]/70 shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-[1.02]">
             <img
               src={ujasCombinedLogo}
-              alt="UJAS — Araxxa Foods Private Limited · Viya Electric Private Limited"
+              alt="UJAS — Araxxa Foods Private Limited · Viya Group of Companies"
               className="h-10 sm:h-12 w-auto max-w-[300px] sm:max-w-[360px] object-contain"
             />
           </div>
@@ -43,7 +43,7 @@ export const UjasLogo: React.FC<{
       <div className="inline-flex items-center shrink-0 select-none group">
         <img
           src={ujasCombinedLogo}
-          alt="UJAS — Araxxa Foods Private Limited · Viya Electric Private Limited"
+          alt="UJAS — Araxxa Foods Private Limited · Viya Group of Companies"
           className="h-10 sm:h-11 md:h-12 w-auto max-w-[260px] sm:max-w-[340px] md:max-w-[380px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]"
         />
       </div>

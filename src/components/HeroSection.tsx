@@ -1,19 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
-import { useSiteData } from '../context/SiteDataContext';
-import { resolveProductPackImage } from './ProductVisual';
+import React, { useEffect, useRef } from 'react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
+import { ArrowRight, Factory, Home, Leaf, ShieldCheck, Wheat } from 'lucide-react';
 import heroBgScene from '../assets/images/hero-bg-scene.jpg';
-import heroUjasPouch from '../assets/images/hero-ujas-pouch.png';
-import productGoldMaida from '../assets/images/product-gold-maida.png';
-import productSooji from '../assets/images/product-sooji.png';
-import heroRotiPlatter from '../assets/images/hero-roti-platter.png';
-import heroWheatLeft from '../assets/images/hero-wheat-left.png';
 
-const HERO_SLIDE_POUCHES = [
-  { src: heroUjasPouch, alt: 'UJAS Premium Quality Chakki Fresh Atta Pouch', label: 'Chakki Fresh Atta' },
-  { src: productGoldMaida, alt: 'UJAS Premium Quality Gold Maida Pouch', label: 'Gold Maida' },
-  { src: productSooji, alt: 'UJAS Premium Quality Sooji Pouch', label: 'UJAS Sooji' },
+const HERO_PROMISE_ITEMS = [
+  { id: 'grains', line1: 'Carefully', line2: 'Sourced Grains', Icon: Wheat },
+  { id: 'hygienic', line1: 'Hygienic', line2: 'Processing', Icon: Factory },
+  { id: 'consistent', line1: 'Consistent', line2: 'Quality', Icon: ShieldCheck },
+  { id: 'no-additives', line1: 'No', line2: 'Additives', Icon: Leaf },
+  { id: 'every-home', line1: 'Made for', line2: 'Every Home', Icon: Home },
 ];
 
 /**
@@ -236,27 +231,7 @@ const HeroAtmosphereCanvas: React.FC<{
 };
 
 export const HeroSection: React.FC = () => {
-  const { products: dbProducts } = useSiteData();
-  const heroSlides =
-    dbProducts.length > 0
-      ? dbProducts.map((p: any) => ({
-          src: p.imageUrl || resolveProductPackImage(p.displayTitle || p.name) || heroUjasPouch,
-          alt: `UJAS ${p.displayTitle || p.name}`,
-          label: p.displayTitle || p.name,
-        }))
-      : HERO_SLIDE_POUCHES;
-
-  const [activePouchIdx, setActivePouchIdx] = useState(0);
   const heroRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setActivePouchIdx((prev) => (prev + 1) % heroSlides.length);
-    }, 3500);
-    return () => window.clearInterval(id);
-  }, [heroSlides.length]);
-
-  const currentPouch = heroSlides[activePouchIdx % heroSlides.length];
   const pointerNormRef = useRef({ x: 0, y: 0, active: false });
 
   // Scroll-driven depth parallax as user scrolls past the Hero
@@ -265,9 +240,6 @@ export const HeroSection: React.FC = () => {
     offset: ['start start', 'end start'],
   });
   const scrollBgY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const scrollPouchY = useTransform(scrollYProgress, [0, 1], [0, -34]);
-  const scrollRotiY = useTransform(scrollYProgress, [0, 1], [0, -48]);
-  const scrollWheatY = useTransform(scrollYProgress, [0, 1], [0, -56]);
 
   // Damped 3D/4D motion springs for buttery 60fps spatial parallax
   const rawX = useMotionValue(0);
@@ -276,7 +248,7 @@ export const HeroSection: React.FC = () => {
   const smoothX = useSpring(rawX, springConfig);
   const smoothY = useSpring(rawY, springConfig);
 
-  // Depth-plane transforms (Far -> Mid -> Pouch -> Foreground)
+  // Depth-plane transforms
   const bgX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
   const bgY = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
 
@@ -285,17 +257,6 @@ export const HeroSection: React.FC = () => {
 
   const copyX = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
   const copyY = useTransform(smoothY, [-0.5, 0.5], [-4, 4]);
-
-  const pouchX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const pouchY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
-  const pouchRotateY = useTransform(smoothX, [-0.5, 0.5], [-11, 11]);
-  const pouchRotateX = useTransform(smoothY, [-0.5, 0.5], [7, -7]);
-
-  const rotiX = useTransform(smoothX, [-0.5, 0.5], [-18, 18]);
-  const rotiY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
-
-  const wheatX = useTransform(smoothX, [-0.5, 0.5], [-24, 24]);
-  const wheatY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (window.matchMedia('(pointer: coarse)').matches) return;
@@ -340,13 +301,13 @@ export const HeroSection: React.FC = () => {
           </motion.div>
         </motion.div>
 
-        {/* Soft Sunlit Ivory Veil on Left for Crisp Text + Clear Natural Scene on Center & Right */}
+        {/* Soft Sunlit Ivory Veil on Left & Right Edges for Crisp Frameless Text */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[2]"
           style={{
             background:
-              'linear-gradient(90deg, rgba(255,252,244,0.92) 0%, rgba(252,246,232,0.78) 28%, rgba(250,242,224,0.34) 48%, rgba(255,250,238,0.12) 70%, rgba(255,250,238,0.08) 100%)',
+              'linear-gradient(90deg, rgba(255,252,244,0.92) 0%, rgba(252,246,232,0.78) 28%, rgba(250,242,224,0.34) 48%, rgba(255,250,238,0.16) 68%, rgba(255,251,242,0.68) 84%, rgba(255,252,245,0.88) 100%)',
           }}
         />
 
@@ -403,185 +364,95 @@ export const HeroSection: React.FC = () => {
         <HeroAtmosphereCanvas pointerRef={pointerNormRef} />
 
         {/* =================================================================
-            LAYER 4: Left Foreground Swaying Wheat Stalks
+            LAYER 6: Right Side Frameless Animated Quality Promise Icons & Labels
         ================================================================= */}
         <motion.div
-          aria-hidden="true"
-          style={{ x: wheatX, y: scrollWheatY }}
-          className="pointer-events-none absolute bottom-[-2%] left-[-3%] sm:left-[-1.2%] z-[25] w-[145px] md:w-[clamp(145px,13.8vw,255px)] will-change-transform hidden sm:block"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden md:flex flex-col gap-5 lg:gap-6 absolute right-[7%] lg:right-[10%] xl:right-[13%] top-1/2 -translate-y-1/2 z-[26] w-[240px] lg:w-[270px] xl:w-[285px]"
         >
-          <motion.div style={{ y: wheatY }}>
-            <img
-              src={heroWheatLeft}
-              alt=""
-              className="w-full h-auto hero-wheat-sway drop-shadow-[0_12px_22px_rgba(0,0,0,0.65)]"
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* =================================================================
-            LAYER 5: 3D/4D Interactive UJAS Chakki Fresh Atta 5Kg Pouch
-        ================================================================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 28, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          style={{ x: pouchX, y: scrollPouchY }}
-          className="hidden md:block absolute bottom-[2%] left-[49.5%] lg:left-[50.5%] z-[22] w-[clamp(275px,28.5vw,480px)] will-change-transform"
-        >
-          {/* Warm Sunset Backlight Rim Glow Behind Pouch */}
-          <div
-            aria-hidden="true"
-            className="absolute -inset-6 rounded-full pointer-events-none"
-            style={{
-              background:
-                'radial-gradient(circle at 58% 45%, rgba(255,214,132,0.42) 0%, rgba(235,168,72,0.16) 45%, transparent 72%)',
-            }}
-          />
-
-          {/* Grounded Soft Shadow under Pouch */}
-          <div
-            aria-hidden="true"
-            className="hero-shadow-pulse absolute -bottom-3 left-[12%] right-[12%] h-6 rounded-full pointer-events-none"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(110,78,34,0.28) 0%, rgba(150,114,62,0.12) 55%, transparent 78%)',
-              filter: 'blur(4px)',
-            }}
-          />
-
-          <motion.div style={{ y: pouchY }}>
-            {/* 3D Tilting + Breathing Pouch Container */}
-            <div style={{ perspective: 1200 }}>
-            <motion.div
-              style={{
-                rotateX: pouchRotateX,
-                rotateY: pouchRotateY,
-                transformStyle: 'preserve-3d',
-              }}
-              className="relative hero-pouch-float will-change-transform"
-            >
-              <AnimatePresence mode="wait">
+          {HERO_PROMISE_ITEMS.map((item, idx) => {
+            const Icon = item.Icon;
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, x: 28 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.6,
+                  delay: 0.24 + idx * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ x: -8 }}
+                className="group relative flex items-center gap-4 lg:gap-5 cursor-default"
+              >
+                {/* Frameless Animated Medallion (Exact Left-Dock Maroon & Gold Palette) */}
                 <motion.div
-                  key={currentPouch.label}
-                  initial={{ opacity: 0, x: 42, scale: 0.92 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -42, scale: 0.92 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{
+                    duration: 3.1 + idx * 0.22,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                    delay: idx * 0.2,
+                  }}
+                  className="relative w-14 h-14 shrink-0 flex items-center justify-center"
                 >
-                  <div className="w-[260px] h-[340px] sm:w-[320px] sm:h-[420px] lg:w-[370px] lg:h-[480px] mx-auto flex items-center justify-center">
-                    <img
-                      src={currentPouch.src}
-                      alt={currentPouch.alt}
-                      className="w-full h-full object-contain drop-shadow-[0_18px_28px_rgba(92,64,28,0.22)]"
-                    />
-                  </div>
-                  {/* Specular Gloss Foil Light-Sweep Overlay */}
-                  <div
+                  {/* Animated dashed rotating gold halo */}
+                  <motion.span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 overflow-hidden"
-                    style={{
-                      maskImage: `url(${currentPouch.src})`,
-                      WebkitMaskImage: `url(${currentPouch.src})`,
-                      maskSize: 'contain',
-                      WebkitMaskSize: 'contain',
-                      maskPosition: 'center',
-                      WebkitMaskPosition: 'center',
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskRepeat: 'no-repeat',
-                    }}
-                  >
-                    <div
-                      className="hero-foil-sweep absolute inset-y-0 w-[42%]"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, transparent 0%, rgba(255,248,224,0.28) 45%, rgba(255,255,255,0.42) 50%, rgba(255,248,224,0.22) 55%, transparent 100%)',
-                      }}
+                    animate={{ rotate: idx % 2 === 0 ? 360 : -360 }}
+                    transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
+                    className="absolute -inset-1.5 rounded-full border border-dashed border-[#D9B26A]/85"
+                  />
+                  {/* Subtle pulsing aura */}
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ scale: [1, 1.18, 1], opacity: [0.3, 0.06, 0.3] }}
+                    transition={{ duration: 2.7, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.32 }}
+                    className="absolute inset-0 rounded-full bg-[#D9B26A]"
+                  />
+                  {/* Core Royal Maroon Circle Matching Left Floating Dock */}
+                  <div className="relative z-10 w-13 h-13 rounded-full bg-[#4A0E1A]/95 border border-[#D9B26A]/80 text-[#EBCB8B] shadow-[0_10px_24px_rgba(74,14,26,0.38)] flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-[#C9A24B] group-hover:text-[#2E0710]">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-[3px] rounded-full border border-[#D9B26A]/35"
                     />
+                    <motion.div
+                      animate={
+                        idx === 0
+                          ? { rotate: [-9, 9, -9] }
+                          : idx === 1
+                            ? { y: [-2, 2, -2] }
+                            : idx === 2
+                              ? { scale: [1, 1.16, 1] }
+                              : idx === 3
+                                ? { rotate: [0, 12, -8, 0] }
+                                : { scale: [1, 1.12, 1], y: [0, -2, 0] }
+                      }
+                      transition={{
+                        duration: 2.4 + idx * 0.2,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                      }}
+                    >
+                      <Icon className="w-[22px] h-[22px]" strokeWidth={1.9} />
+                    </motion.div>
                   </div>
                 </motion.div>
-              </AnimatePresence>
 
-              {/* Slider Indicator Dots */}
-              <div className="mt-3 flex items-center justify-center gap-1.5 flex-wrap max-w-[260px] mx-auto">
-                {heroSlides.map((p, idx) => (
-                  <button
-                    key={`${p.label}-${idx}`}
-                    type="button"
-                    aria-label={`Show ${p.label}`}
-                    onClick={() => setActivePouchIdx(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === activePouchIdx % heroSlides.length
-                        ? 'w-6 bg-[#4A0E1A] shadow-sm'
-                        : 'w-2 bg-[#4A0E1A]/25 hover:bg-[#4A0E1A]/55'
-                    }`}
-                  />
-                ))}
-              </div>
-            </motion.div>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* =================================================================
-            LAYER 6: Right Foreground Brass Plate of Puffed Rotis + Rising Steam
-        ================================================================= */}
-        <motion.div
-          initial={{ opacity: 0, x: 26, y: 18 }}
-          animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: 0.95, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          style={{ x: rotiX, y: scrollRotiY }}
-          className="hidden md:block absolute bottom-[2%] right-[-1.5%] xl:right-[0.5%] z-[24] w-[clamp(235px,24.5vw,415px)] will-change-transform pointer-events-none"
-        >
-          <motion.div style={{ y: rotiY }} className="relative">
-          {/* Rising Warm Roti Steam Wisps */}
-          <div aria-hidden="true" className="absolute -top-10 left-[32%] right-[12%] h-28 overflow-visible">
-            <svg viewBox="0 0 120 90" className="w-full h-full overflow-visible" fill="none">
-              <path
-                d="M38 82 C32 64 46 52 38 34 C32 20 42 8 38 0"
-                stroke="rgba(255, 246, 228, 0.42)"
-                strokeWidth="5"
-                strokeLinecap="round"
-                className="hero-roti-steam-1"
-                style={{ filter: 'blur(5px)' }}
-              />
-              <path
-                d="M66 84 C74 66 58 52 68 32 C74 18 62 6 66 -4"
-                stroke="rgba(255, 242, 212, 0.36)"
-                strokeWidth="6"
-                strokeLinecap="round"
-                className="hero-roti-steam-2"
-                style={{ filter: 'blur(6px)' }}
-              />
-              <path
-                d="M90 80 C84 62 96 48 88 30"
-                stroke="rgba(255, 246, 228, 0.30)"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                className="hero-roti-steam-3"
-                style={{ filter: 'blur(5px)' }}
-              />
-            </svg>
-          </div>
-
-          {/* Soft Grounded Shadow under Brass Thali */}
-          <div
-            aria-hidden="true"
-            className="absolute bottom-1 left-[12%] right-[6%] h-6 rounded-full"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(110,78,34,0.28) 0%, rgba(150,114,62,0.12) 60%, transparent 80%)',
-              filter: 'blur(4px)',
-            }}
-          />
-
-          <img
-            src={heroRotiPlatter}
-            alt="Freshly puffed golden phulka rotis in a hammered brass plate with wheat stalks"
-            className="relative w-full h-auto drop-shadow-[0_16px_26px_rgba(92,64,28,0.22)]"
-          />
-          </motion.div>
+                {/* Frameless Two-Line Typography */}
+                <div className="leading-[1.16] drop-shadow-[0_1px_3px_rgba(255,252,244,0.9)]">
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#8B1E2D]">
+                    {item.line1}
+                  </span>
+                  <span className="block font-serif-royal text-[19px] lg:text-[21px] font-semibold text-[#3C0914]">
+                    {item.line2}
+                  </span>
+                </div>
+              </motion.div>
+            );
+          })}
         </motion.div>
 
         {/* =================================================================
@@ -655,29 +526,44 @@ export const HeroSection: React.FC = () => {
               </a>
             </motion.div>
 
-            {/* Mobile Showcase Strip (shows sliding 3D Pouch + Roti Platter cleanly below CTA on phones) */}
-            <div className="mt-8 flex md:hidden items-end justify-center gap-3 pt-2">
-              <div className="w-[62%] max-w-[265px] relative hero-pouch-float">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={currentPouch.label}
-                    src={currentPouch.src}
-                    alt={currentPouch.alt}
-                    initial={{ opacity: 0, x: 24, scale: 0.94 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: -24, scale: 0.94 }}
-                    transition={{ duration: 0.45 }}
-                    className="w-[175px] h-[230px] min-[380px]:w-[205px] min-[380px]:h-[268px] object-contain mx-auto drop-shadow-[0_14px_22px_rgba(92,64,28,0.22)]"
-                  />
-                </AnimatePresence>
-              </div>
-              <div className="w-[46%] max-w-[185px] -ml-4 relative">
-                <img
-                  src={heroRotiPlatter}
-                  alt="Freshly puffed rotis in brass plate"
-                  className="w-full h-auto drop-shadow-[0_12px_20px_rgba(92,64,28,0.22)]"
-                />
-              </div>
+            {/* Mobile Frameless Animated Quality Promise Icons */}
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 md:hidden">
+              {HERO_PROMISE_ITEMS.map((item, idx) => {
+                const Icon = item.Icon;
+                return (
+                  <div
+                    key={item.id}
+                    className="flex items-center gap-3 last:col-span-2 last:justify-center"
+                  >
+                    <motion.div
+                      animate={{ y: [0, -3, 0] }}
+                      transition={{
+                        duration: 3 + idx * 0.2,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                        delay: idx * 0.15,
+                      }}
+                      className="relative w-10 h-10 shrink-0 rounded-full bg-[#4A0E1A]/95 border border-[#D9B26A]/75 text-[#EBCB8B] flex items-center justify-center shadow-lg"
+                    >
+                      <motion.span
+                        aria-hidden="true"
+                        animate={{ rotate: idx % 2 === 0 ? 360 : -360 }}
+                        transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
+                        className="absolute -inset-1 rounded-full border border-dashed border-[#D9B26A]/75"
+                      />
+                      <Icon className="w-4 h-4" strokeWidth={1.9} />
+                    </motion.div>
+                    <div className="leading-tight drop-shadow-[0_1px_2px_rgba(255,252,244,0.9)]">
+                      <span className="block text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8B1E2D]">
+                        {item.line1}
+                      </span>
+                      <span className="block font-serif-royal text-[14.5px] font-semibold text-[#3C0914]">
+                        {item.line2}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
         </div>

@@ -8,6 +8,7 @@ import {
 
 export type RoutePage =
   | 'home'
+  | 'home-new'
   | 'about'
   | 'team'
   | 'recognition'
@@ -51,6 +52,17 @@ export function parseHashRoute(hash: string): ParsedRoute {
       title: 'UJAS by Araxxa Foods — The Goodness of Every Grain',
       description:
         'ARAXXA FOODS PVT. LTD. (UJAS Premium Quality) — bulk and retail supplier of Chakki Fresh Atta, Gold Maida, Sooji, Rava, and Wheat Bran from Bavla, Ahmedabad.',
+      navSection: 'home',
+    };
+  }
+
+  if (normalized === '/home-new') {
+    return {
+      page: 'home-new',
+      rawHash: '#/home-new',
+      title: 'UJAS by Araxxa Foods — The Goodness of Every Grain',
+      description:
+        'Explore UJAS premium wheat essentials — Chakki Fresh Atta, Sooji, Gold Maida, Rava, and Wheat Bran by Araxxa Foods Pvt. Ltd.',
       navSection: 'home',
     };
   }

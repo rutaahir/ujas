@@ -6,7 +6,7 @@ import araxxaLogo from '../assets/images/logos/araxxa-logo.png';
 import viyaLogo from '../assets/images/logos/viya-logo.png';
 
 /**
- * Clean Frameless Corporate Identity Showcase — Viya Electric Private Limited & Araxxa Foods Private Limited
+ * Clean Frameless Corporate Identity Showcase — Viya Group of Companies & Araxxa Foods Private Limited
  * Displays only both logos, names, and taglines with no containers, badges, buttons, or extra content.
  */
 export const AraxxaBrandSection: React.FC<{
@@ -37,7 +37,7 @@ export const AraxxaBrandSection: React.FC<{
               UJAS is a Brand by Araxxa Foods
             </h2>
             <p className="mt-2.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#7A4B2A]">
-              A Proud Venture Under Viya Electric Private Limited
+              A Proud Venture Under Viya Group of Companies
             </p>
             <WheatDivider className="mt-4" />
           </div>
@@ -45,18 +45,18 @@ export const AraxxaBrandSection: React.FC<{
 
         {/* Frameless Dual Logo, Name & Tagline Showcase */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-0 items-center">
-          {/* Viya Electric Private Limited */}
+          {/* Viya Group of Companies */}
           <ScrollReveal direction="left">
             <div className="flex flex-col items-center text-center px-4 sm:px-10 md:border-r border-[#C9A24B]/40">
               <motion.img
                 src={viyaLogo}
-                alt="Viya Electric Private Limited"
+                alt="Viya Group of Companies"
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_12px_22px_rgba(31,64,35,0.14)]"
               />
               <h3 className="mt-5 font-serif-royal text-2xl sm:text-3xl font-semibold text-[#1E3B21]">
-                Viya Electric Private Limited
+                Viya Group of Companies
               </h3>
               <p className="mt-1.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#557A46]">
                 Devoted to Renewable Energy &amp; Sustainable Futures

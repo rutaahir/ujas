@@ -101,8 +101,8 @@ const CornerWheatWisp: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
  * Exact antique-gold line icons matching the 5 circular medallions in the reference image.
  */
 const PromiseMedallionIcon: React.FC<{ id: PromisePillar['id'] }> = ({ id }) => {
-  const stroke = '#A27332';
-  const fillSoft = 'rgba(186, 136, 62, 0.16)';
+  const stroke = '#5C111E';
+  const fillSoft = 'rgba(201, 162, 75, 0.22)';
   switch (id) {
     case 'grains':
       return (
@@ -240,8 +240,29 @@ export const QualityPromiseSection: React.FC = () => {
       aria-labelledby="quality-promise-heading"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className="relative py-12 sm:py-14 lg:py-16 overflow-hidden bg-parchment"
+      className="relative py-12 sm:py-14 lg:py-16 overflow-hidden bg-gradient-to-br from-[#3C0914] via-[#56111F] to-[#2C060E] text-[#FBF5E8] border-y border-[#C9A24B]/45"
     >
+      {/* Subtle Ambient Gold Silk Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_22%_50%,rgba(235,203,139,0.16),transparent_58%),radial-gradient(ellipse_at_85%_50%,rgba(201,162,75,0.22),transparent_52%)]"
+      />
+      {/* Sweeping diagonal golden shimmer across banner */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ x: ['-120%', '220%'] }}
+        transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 2.5 }}
+        className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-[#EBCB8B]/10 to-transparent"
+      />
+      {/* Fine top & bottom antique gold hairlines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#EBCB8B]/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#EBCB8B]/70 to-transparent"
+      />
       {/* Bottom-Left & Bottom-Right Subtle Wheat Wisps */}
       <div aria-hidden="true" className="pointer-events-none absolute bottom-1 left-1 z-10">
         <CornerWheatWisp />
@@ -280,10 +301,10 @@ export const QualityPromiseSection: React.FC = () => {
           >
             <h2
               id="quality-promise-heading"
-              className="font-serif-royal italic font-semibold text-[32px] sm:text-[36px] xl:text-[40px] leading-[1.06] text-[#4A1216]"
+              className="font-serif-royal italic font-semibold text-[32px] sm:text-[36px] xl:text-[40px] leading-[1.06] text-[#FBF5E8] drop-shadow-[0_4px_16px_rgba(0,0,0,0.35)]"
             >
               The UJAS
-              <span className="block">Quality Promise</span>
+              <span className="block text-[#EBCB8B]">Quality Promise</span>
             </h2>
             <div className="mt-2.5">
               <WheatPromiseOrnament />
@@ -307,27 +328,43 @@ export const QualityPromiseSection: React.FC = () => {
                   className="hidden lg:block absolute left-0 top-1 bottom-1 w-px bg-gradient-to-b from-transparent via-[#CFA362]/70 to-transparent"
                 />
 
-                {/* Interactive 3D Medallion */}
-                <div className="relative">
-                  {/* Soft hover halo */}
+                {/* Interactive 3D Cream Medallion with Rotating Gold Halo & Wave Float */}
+                <motion.div
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{
+                    duration: 3.4 + idx * 0.18,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                    delay: idx * 0.22,
+                  }}
+                  className="relative"
+                >
+                  {/* Animated counter-rotating dashed gold ring */}
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ rotate: idx % 2 === 0 ? 360 : -360 }}
+                    transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+                    className="pointer-events-none absolute -inset-1.5 rounded-full border border-dashed border-[#EBCB8B]/55 group-hover:border-[#EBCB8B]"
+                  />
+                  {/* Soft pulsing hover halo */}
                   <div
                     aria-hidden="true"
-                    className="absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(218,175,98,0.34)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    className="absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(235,203,139,0.42)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   />
-                  <div className="relative w-[68px] h-[68px] xl:w-[74px] xl:h-[74px] rounded-full bg-gradient-to-b from-[#FFFDF7] to-[#F7EAD2] border border-[#C9A366] shadow-[0_6px_16px_-8px_rgba(92,56,18,0.3)] flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-108">
+                  <div className="relative w-[70px] h-[70px] xl:w-[76px] xl:h-[76px] rounded-full bg-gradient-to-b from-[#FFFDF7] to-[#F4E3C2] border-2 border-[#EBCB8B] shadow-[0_12px_26px_-6px_rgba(0,0,0,0.48)] flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-110">
                     {/* Inner fine ring */}
                     <span
                       aria-hidden="true"
-                      className="absolute inset-[4px] rounded-full border border-[#DFBF88]/75 group-hover:border-[#B58439] transition-colors"
+                      className="absolute inset-[4px] rounded-full border border-[#C9A24B]/70 group-hover:border-[#8B1E2D]/60 transition-colors"
                     />
                     <PromiseMedallionIcon id={pillar.id} />
                   </div>
-                </div>
+                </motion.div>
 
-                {/* 2-Line Label */}
-                <p className="mt-2.5 text-[13px] xl:text-[13.5px] font-semibold leading-[1.24] text-[#432419]">
+                {/* 2-Line Crisp Label */}
+                <p className="mt-3.5 text-[13px] xl:text-[13.5px] font-semibold leading-[1.26] text-[#FBF5E8] tracking-wide">
                   {pillar.line1}
-                  <span className="block">{pillar.line2}</span>
+                  <span className="block text-[#EBCB8B]">{pillar.line2}</span>
                 </p>
               </motion.div>
             ))}
@@ -352,10 +389,19 @@ export const QualityPromiseSection: React.FC = () => {
               }}
               className="relative will-change-transform products-pouch-breathe-1"
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(255,234,185,0.28)_0%,rgba(235,203,139,0.08)_50%,transparent_72%)] blur-md"
+              />
               <img
                 src={chakkiMillHd}
                 alt="Traditional stone chakki flour mill with wheat stalks and grains"
-                className="w-full h-auto object-contain drop-shadow-[0_10px_18px_rgba(62,34,14,0.22)]"
+                className="relative z-10 w-full h-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)]"
+                style={{
+                  maskImage: 'radial-gradient(ellipse 68% 66% at 50% 52%, black 52%, transparent 98%)',
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 68% 66% at 50% 52%, black 52%, transparent 98%)',
+                }}
               />
             </motion.div>
           </motion.div>

@@ -11,7 +11,6 @@ import {
 import { useSiteData } from '../context/SiteDataContext';
 import { HeroSection } from '../components/HeroSection';
 import { OurProductsSection } from '../components/OurProductsSection';
-import { OurStorySection } from '../components/OurStorySection';
 import { QualityPromiseSection } from '../components/QualityPromiseSection';
 import { RecipeInspirationSection } from '../components/RecipeInspirationSection';
 import { ExportConnectSection } from '../components/ExportConnectSection';
@@ -37,9 +36,10 @@ const INFRA_ARCH_IMAGE: Record<string, { src: string; pos: string }> = {
 interface HomePageProps {
   onOpenEnquiry: (product?: string) => void;
   onOpenDistributor: () => void;
+  heroSlot?: React.ReactNode;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenDistributor }) => {
+export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenDistributor, heroSlot }) => {
   const { customers: CUSTOMERS, cms } = useSiteData();
   const customHomeCms = Object.entries(cms || {}).filter(
     ([key, val]: [string, any]) =>
@@ -51,7 +51,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenDistrib
       {/* =====================================================================
           (a) HERO SECTION
       ===================================================================== */}
-      <HeroSection />
+      {heroSlot ?? <HeroSection />}
 
       {/* =====================================================================
           (b) DELIVERING EXCELLENCE IN WHEAT PRODUCTS
@@ -123,12 +123,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenDistrib
       <OurProductsSection />
 
       {/* =====================================================================
-          (d) OUR STORY BAND (Split Family Dining & Royal Maroon Arch)
-      ===================================================================== */}
-      <OurStorySection />
-
-      {/* =====================================================================
-          (e) THE UJAS QUALITY PROMISE (Parchment Strip & Stone Chakki Mill)
+          (d) THE UJAS QUALITY PROMISE (Royal Maroon Strip & Stone Chakki Mill)
       ===================================================================== */}
       <QualityPromiseSection />
 
@@ -136,11 +131,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenDistrib
           (f) RECIPE INSPIRATION (Diagonal Food Banner & 3 Recipe Cards)
       ===================================================================== */}
       <RecipeInspirationSection />
-
-      {/* =====================================================================
-          (g) EXPORT ENQUIRIES & LET'S CONNECT (Generous Heritage Banner)
-      ===================================================================== */}
-      <ExportConnectSection />
 
       {/* =====================================================================
           (h) WHY ARAXXA FOODS ? + FOUR SCULPTED MUGHAL-ARCH TILES
@@ -235,6 +225,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenEnquiry, onOpenDistrib
           (j) BECOME A DISTRIBUTOR (Royal Showcase Band)
       ===================================================================== */}
       <BecomeDistributorSection onOpenDistributor={onOpenDistributor} />
+
+      {/* =====================================================================
+          (j1) EXPORT ENQUIRIES (Below Become a Distributor — no Let's Connect)
+      ===================================================================== */}
+      <ExportConnectSection hideConnect />
 
       {/* =====================================================================
           (j2) UJAS BY ARAXXA FOODS — CORPORATE & CONTACT SHOWCASE

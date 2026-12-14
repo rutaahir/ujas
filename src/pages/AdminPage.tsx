@@ -824,7 +824,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
                 Araxxa Foods Private Limited
               </div>
               <div className="text-[9.5px] font-medium tracking-[0.08em] uppercase text-[#EBCB8B]/85 leading-tight truncate mt-0.5">
-                Viya Electric Private Limited
+                Viya Group of Companies
               </div>
               <div className="text-[8.5px] uppercase tracking-[0.14em] text-[#EBCB8B]/60 mt-0.5">SuperAdmin</div>
             </div>

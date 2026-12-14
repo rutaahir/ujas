@@ -341,19 +341,13 @@ export const OurProductsSection: React.FC = () => {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto"
         >
-          <div className="flex items-center justify-center gap-3 sm:gap-5">
-            <div className="products-wheat-sprig">
-              <WheatHeaderSprig />
-            </div>
+          <div className="flex items-center justify-center">
             <h2
               id="our-products-heading"
               className="font-serif-royal font-semibold text-4xl sm:text-5xl lg:text-[52px] leading-none text-[#481215]"
             >
               Our Products
             </h2>
-            <div className="products-wheat-sprig">
-              <WheatHeaderSprig flip />
-            </div>
           </div>
           <p className="mt-2.5 text-sm sm:text-base lg:text-[17px] text-[#4C2A20]/90 font-medium">
             A range of high-quality wheat essentials crafted for your kitchen.
