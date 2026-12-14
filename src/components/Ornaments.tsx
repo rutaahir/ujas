@@ -1,9 +1,11 @@
 import React from 'react';
 import { IMG_HERO } from '../data/siteData';
 import ujasOnlyLogo from '../assets/images/ujas-only-logo.png';
+import ujasCombinedLogo from '../assets/ujas-combined-logo.png';
 
 /**
- * Official UJAS Brand Logo — pure white pill badge + "Araxxa Foods Private Limited" beside it
+ * Official UJAS Brand Logo — uses the combined UJAS | Araxxa Foods | Viya Electric logo
+ * when showAttribution is true (Navbar & Footer), and compact UJAS mark elsewhere.
  */
 export const UjasLogo: React.FC<{
   size?: 'sm' | 'md' | 'lg';
@@ -21,9 +23,32 @@ export const UjasLogo: React.FC<{
   const logoHeight =
     size === 'lg' ? 'h-12 sm:h-14' : size === 'sm' ? 'h-8 sm:h-9' : 'h-10 sm:h-11';
 
-  const textClass = `text-[10.5px] sm:text-[11px] font-bold tracking-[0.11em] uppercase whitespace-nowrap leading-[1.2] ${
-    lightText ? 'text-[#F5DEB0]' : 'text-[#4A0E1A]'
-  }`;
+  if (showAttribution) {
+    if (lightText) {
+      return (
+        <div className="inline-flex items-center shrink-0 select-none group">
+          <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-3 border border-[#E2C282]/70 shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-[1.02]">
+            <img
+              src={ujasCombinedLogo}
+              alt="UJAS — Araxxa Foods Private Limited · Viya Electric Private Limited"
+              className="h-10 sm:h-12 w-auto max-w-[300px] sm:max-w-[360px] object-contain"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    // Tightly cropped (992x152) combined logo — fits perfectly within navbar height
+    return (
+      <div className="inline-flex items-center shrink-0 select-none group">
+        <img
+          src={ujasCombinedLogo}
+          alt="UJAS — Araxxa Foods Private Limited · Viya Electric Private Limited"
+          className="h-10 sm:h-11 md:h-12 w-auto max-w-[260px] sm:max-w-[340px] md:max-w-[380px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="inline-flex items-center gap-3 shrink-0 select-none group">
@@ -40,23 +65,6 @@ export const UjasLogo: React.FC<{
             alt="UJAS"
             className={`${logoHeight} w-auto object-contain`}
           />
-        </div>
-      )}
-
-      {showAttribution && (
-        <div className="hidden sm:flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className={`w-[2px] h-7 rounded-full shrink-0 ${
-              lightText
-                ? 'bg-gradient-to-b from-transparent via-[#EBCB8B]/80 to-transparent'
-                : 'bg-gradient-to-b from-[#C9A24B]/30 via-[#9E6B1E] to-[#C9A24B]/30'
-            }`}
-          />
-          <div className="flex flex-col justify-center gap-0.5">
-            <span className={textClass}>Araxxa Foods Private Limited</span>
-            <span className={textClass}>Viya Electric Private Limited</span>
-          </div>
         </div>
       )}
     </div>

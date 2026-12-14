@@ -277,18 +277,18 @@ export const InfrastructurePageView: React.FC = () => {
           style={{
             transform: `translate3d(${pointer.x * -10}px, ${pointer.y * -6}px, 0)`,
           }}
-          className="pointer-events-none hero-wheat-sway absolute -left-8 sm:-left-3 -bottom-6 w-36 sm:w-48 lg:w-56 opacity-90 drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out select-none"
+          className="pointer-events-none hero-wheat-sway hidden xl:block absolute -left-16 -bottom-10 w-36 opacity-40 z-0 drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out select-none"
         />
 
         {/* Floating golden wheat chaff & ember motes */}
         <FloatingDustCanvas />
 
         {/* Foreground Hero Typography */}
-        <div className="relative z-10 w-[90%] mx-auto">
+        <div className="relative z-20 w-[90%] mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-2xl"
           >
             {/* Breadcrumb */}

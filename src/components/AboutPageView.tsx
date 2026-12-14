@@ -29,6 +29,41 @@ import infraEquipmentHd from '../assets/images/infra-equipment-hd.jpg';
 import infraWarehouseHd from '../assets/images/infra-warehouse-hd.jpg';
 import infraLabQcHd from '../assets/images/infra-lab-qc.jpg';
 import infraTransportHd from '../assets/images/infra-transport-hd.jpg';
+import teamRitabenImg from '../assets/team-ritaben-raviya.jpg';
+import teamHiteshImg from '../assets/team-hitesh-raviya.jpg';
+import teamAjayImg from '../assets/team-ajay-dave.jpg';
+import teamVishwaImg from '../assets/team-vishwa-raviya.jpg';
+
+const LEADERSHIP_TEAM = [
+  {
+    name: 'Mrs. Ritaben H. Raviya',
+    role: 'Director',
+    badge: 'Executive Leadership',
+    image: teamRitabenImg,
+    bio: 'Guiding strategic direction, quality ethos, and long-term growth for UJAS by Araxxa Foods.',
+  },
+  {
+    name: 'Mr. Hitesh Nathalal Raviya',
+    role: 'Director',
+    badge: 'Executive Leadership',
+    image: teamHiteshImg,
+    bio: 'Spearheading milling excellence, industrial expansion, and trusted trade partnerships across India and abroad.',
+  },
+  {
+    name: 'Mr. Ajay Dave',
+    role: 'General Manager',
+    badge: 'Operations & Plant',
+    image: teamAjayImg,
+    bio: 'Leading day-to-day plant operations, quality consistency, and disciplined dispatch execution at Bavla.',
+  },
+  {
+    name: 'Vishwa Raviya',
+    role: 'Sales & Marketing',
+    badge: 'Brand & Growth',
+    image: teamVishwaImg,
+    bio: 'Driving brand visibility, retail & wholesale outreach, and customer relationships for the UJAS portfolio.',
+  },
+];
 
 interface OfficialCertificateDoc {
   id: string;
@@ -321,6 +356,90 @@ export const AboutPageView: React.FC = () => {
                 <p>{ABOUT_PARAGRAPHS.p3}</p>
               </ScrollReveal>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          LEADERSHIP & TEAM SECTION (Positioned Above Milestones of Trust)
+      ===================================================================== */}
+      <section
+        id="leadership-team"
+        aria-labelledby="leadership-team-heading"
+        className="relative bg-gradient-to-b from-[#FAF3E4] via-[#F6ECDA] to-[#FAF3E4] py-14 sm:py-20 overflow-hidden border-y border-[#C9A24B]/30"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-[#C9A24B]/12 blur-3xl"
+        />
+
+        <div className="relative z-10 w-[90%] mx-auto">
+          <ScrollReveal direction="up">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#8B1E2D]">
+                The People Behind UJAS
+              </p>
+              <h2
+                id="leadership-team-heading"
+                className="mt-2 font-serif-royal text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#4A0E1A]"
+              >
+                Our Leadership Team
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-[#3A1A12]/78">
+                Dedicated leaders committed to pure grain quality, operational precision, and lasting partnerships.
+              </p>
+              <WheatDivider className="mt-4" />
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+            {LEADERSHIP_TEAM.map((member, idx) => (
+              <ScrollReveal key={member.name} direction="up" delay={idx * 0.08}>
+                <motion.article
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="group relative h-full flex flex-col items-center text-center rounded-3xl bg-[#FFFDF8] border border-[#C9A24B]/40 shadow-[0_16px_38px_-22px_rgba(46,7,16,0.28)] overflow-hidden hover:border-[#8B1E2D]/50 hover:shadow-[0_24px_50px_-20px_rgba(74,14,26,0.34)] transition-all"
+                >
+                  {/* Royal Maroon Executive Header Band */}
+                  <div
+                    aria-hidden="true"
+                    className="w-full h-24 bg-gradient-to-br from-[#5B0F1E] via-[#4A0E1A] to-[#2C060E] relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(235,203,139,0.22),transparent_60%)]" />
+                    <div className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#EBCB8B] to-transparent opacity-80" />
+                  </div>
+
+                  {/* Compact Uniform Portrait Frame Overlapping Header Band */}
+                  <div className="-mt-16 relative z-10 w-32 h-40 sm:w-36 sm:h-44 rounded-2xl bg-white p-1 border-2 border-[#D9B26A]/85 shadow-[0_14px_30px_-10px_rgba(46,7,16,0.42)] overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    <img
+                      src={member.image}
+                      alt={`${member.name} — ${member.role}`}
+                      className="w-full h-full object-cover object-top rounded-xl transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    />
+                  </div>
+
+                  {/* Member Details */}
+                  <div className="flex-1 px-5 pt-4 pb-6 flex flex-col items-center">
+                    <span className="text-[9.5px] font-bold uppercase tracking-[0.22em] text-[#9E6B1E]">
+                      {member.badge}
+                    </span>
+                    <h3 className="mt-1.5 font-serif-royal text-lg sm:text-[1.28rem] font-semibold text-[#4A0E1A] leading-snug">
+                      {member.name}
+                    </h3>
+                    <span className="mt-2 inline-flex items-center rounded-full bg-gradient-to-r from-[#4A0E1A] to-[#6E1728] text-[#F5DEB0] px-3.5 py-1 text-[10.5px] font-semibold tracking-wider uppercase shadow-sm">
+                      {member.role}
+                    </span>
+                    <div
+                      aria-hidden="true"
+                      className="my-3 h-px w-12 bg-gradient-to-r from-transparent via-[#C9A24B]/70 to-transparent"
+                    />
+                    <p className="text-xs sm:text-[12.5px] text-[#3A1A12]/75 leading-relaxed">
+                      {member.bio}
+                    </p>
+                  </div>
+                </motion.article>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>

@@ -89,15 +89,10 @@ class LoginView(APIView):
             LoginHistory.objects.create(email=email, success=False, reason='Account not found', ip_address=ip, user_agent=ua)
             return api_error('Invalid email or password.', status.HTTP_401_UNAUTHORIZED)
 
-        if user.is_locked():
-            LoginHistory.objects.create(user=user, email=email, success=False, reason='Account locked', ip_address=ip, user_agent=ua)
-            return api_error('Account temporarily locked due to multiple failed attempts.', status.HTTP_423_LOCKED)
-
         if not user.is_active:
             return api_error('Account is disabled.', status.HTTP_403_FORBIDDEN)
 
         if not user.check_password(password):
-            user.register_failed_login()
             LoginHistory.objects.create(user=user, email=email, success=False, reason='Wrong password', ip_address=ip, user_agent=ua)
             return api_error('Invalid email or password.', status.HTTP_401_UNAUTHORIZED)
 

@@ -447,7 +447,7 @@ export const AllInOneProductsView: React.FC<{
           src={heroWheatLeftImg}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute -left-8 -bottom-6 w-36 opacity-80 select-none"
+          className="pointer-events-none hidden xl:block absolute -left-16 -bottom-10 w-36 opacity-40 z-0 select-none"
         />
 
         {/* Subtle Floating Gold Motes */}
@@ -467,12 +467,12 @@ export const AllInOneProductsView: React.FC<{
           ))}
         </div>
 
-        <div className="relative z-10 w-[90%] mx-auto py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="relative z-20 w-[90%] mx-auto py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Hero Typography */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-xs sm:text-[13px] text-[#E9D1A8]/85">

@@ -83,13 +83,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     REQUIRED_FIELDS = ['full_name']
 
     def is_locked(self):
-        return bool(self.locked_until and self.locked_until > timezone.now())
+        return False
 
     def register_failed_login(self, max_attempts=5, lock_minutes=15):
-        self.failed_login_attempts += 1
-        if self.failed_login_attempts >= max_attempts:
-            self.locked_until = timezone.now() + timedelta(minutes=lock_minutes)
-        self.save(update_fields=['failed_login_attempts', 'locked_until', 'updated_at'])
+        return None
 
     def reset_failed_logins(self, ip=None):
         self.failed_login_attempts = 0

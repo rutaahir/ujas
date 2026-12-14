@@ -46,44 +46,7 @@ export const QualityPage: React.FC = () => <QualityPageView />;
 /* ============================================================================
    PAGE 10: EXPORT (#/export)
 ============================================================================ */
-export const ExportPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToast }) => {
-  const [form, setForm] = useState({
-    company: '',
-    country: '',
-    product: PRODUCTS[0].displayTitle,
-    quantity: '',
-    port: '',
-    message: '',
-  });
-  const [err, setErr] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.company.trim() || !form.country.trim()) {
-      setErr('Please enter your company name and destination country.');
-      return;
-    }
-    setErr('');
-    try {
-      await ujasApi.submitEnquiry({
-        enquiry_type: 'export',
-        name: form.company,
-        company: form.company,
-        email: 'export@araxxafoods.in',
-        phone: '+91 00000 00000',
-        product_interest: form.product,
-        quantity: form.quantity,
-        country_city: `${form.country}${form.port ? ` (${form.port})` : ''}`,
-        message: form.message,
-      });
-    } catch {
-      // keep UI responsive
-    }
-    setSubmitted(true);
-    onToast(`Export enquiry submitted for ${form.company} (${form.country}).`);
-  };
-
+export const ExportPage: React.FC<{ onToast: (msg: string) => void }> = () => {
   return (
     <div>
       <ExportConnectSection hideConnect />
@@ -91,7 +54,7 @@ export const ExportPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToa
       <section className="bg-parchment py-16 sm:py-24">
         <div className="w-[90%] mx-auto">
           {/* 3 Export Capability Info Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 icon: <Package className="w-6 h-6 text-[#EBCB8B]" />,
@@ -119,135 +82,6 @@ export const ExportPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToa
                 <p className="mt-2 text-sm text-[#3A1A12]/80 leading-relaxed">{card.desc}</p>
               </div>
             ))}
-          </div>
-
-          {/* Export Enquiry Form */}
-          <div className="max-w-3xl mx-auto card-parchment rounded-2xl p-7 sm:p-10">
-            {submitted ? (
-              <div className="py-8 text-center space-y-4">
-                <CheckCircle2 className="w-12 h-12 text-[#1F4023] mx-auto" />
-                <h2 className="font-serif-royal text-3xl font-semibold text-[#4A0E1A]">
-                  Export Enquiry Received
-                </h2>
-                <p className="text-sm text-[#3A1A12]/80">
-                  Thank you, <strong>{form.company}</strong>. Our export desk will respond with
-                  product packaging and dispatch details for <strong>{form.country}</strong>.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="btn-outline-maroon rounded-full px-6 py-2.5 text-xs font-semibold"
-                >
-                  Send Another Enquiry
-                </button>
-              </div>
-            ) : (
-              <>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B1E2D]">
-                  GLOBAL DESK
-                </p>
-                <h2 className="font-serif-royal italic text-3xl sm:text-4xl font-semibold text-[#4A0E1A] mt-1">
-                  Send an Export Enquiry
-                </h2>
-
-                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="exp-company" className="block text-xs font-medium text-[#4A0E1A] mb-1">
-                        Company Name *
-                      </label>
-                      <input
-                        id="exp-company"
-                        type="text"
-                        required
-                        value={form.company}
-                        onChange={(e) => setForm({ ...form, company: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="exp-country" className="block text-xs font-medium text-[#4A0E1A] mb-1">
-                        Destination Country *
-                      </label>
-                      <input
-                        id="exp-country"
-                        type="text"
-                        required
-                        placeholder="e.g., UAE, UK, Germany, Netherlands"
-                        value={form.country}
-                        onChange={(e) => setForm({ ...form, country: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                      <label htmlFor="exp-product" className="block text-xs font-medium text-[#4A0E1A] mb-1">
-                        Product
-                      </label>
-                      <select
-                        id="exp-product"
-                        value={form.product}
-                        onChange={(e) => setForm({ ...form, product: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
-                      >
-                        {PRODUCTS.map((p) => (
-                          <option key={p.slug} value={p.displayTitle}>
-                            {p.displayTitle}
-                          </option>
-                        ))}
-                        <option value="Assorted Container">Assorted Container</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="exp-qty" className="block text-xs font-medium text-[#4A0E1A] mb-1">
-                        Quantity
-                      </label>
-                      <input
-                        id="exp-qty"
-                        type="text"
-                        placeholder="e.g., 1 x 20ft FCL"
-                        value={form.quantity}
-                        onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="exp-port" className="block text-xs font-medium text-[#4A0E1A] mb-1">
-                        Destination Port
-                      </label>
-                      <input
-                        id="exp-port"
-                        type="text"
-                        placeholder="e.g., Jebel Ali / Rotterdam"
-                        value={form.port}
-                        onChange={(e) => setForm({ ...form, port: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="exp-msg" className="block text-xs font-medium text-[#4A0E1A] mb-1">
-                      Message &amp; Packaging Notes
-                    </label>
-                    <textarea
-                      id="exp-msg"
-                      rows={3}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
-                    />
-                  </div>
-
-                  {err && <p className="text-xs text-[#8B1E2D]">{err}</p>}
-                  <button type="submit" className="btn-gold rounded-full px-8 py-3 text-sm">
-                    Submit Export Enquiry
-                  </button>
-                </form>
-              </>
-            )}
           </div>
         </div>
       </section>

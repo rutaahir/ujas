@@ -190,17 +190,17 @@ export const ContactPageView: React.FC<{
           style={{
             transform: `translate3d(${pointer.x * -10}px, ${pointer.y * -6}px, 0)`,
           }}
-          className="pointer-events-none hero-wheat-sway absolute -left-8 sm:-left-3 -bottom-6 w-32 sm:w-44 lg:w-48 opacity-90 drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out select-none"
+          className="pointer-events-none hero-wheat-sway hidden xl:block absolute -left-16 -bottom-10 w-36 opacity-40 z-0 drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out select-none"
         />
 
         <FloatingDustCanvas />
 
         {/* Foreground Hero Typography */}
-        <div className="relative z-10 w-[90%] mx-auto">
+        <div className="relative z-20 w-[90%] mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-xl"
           >
             <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs sm:text-[13px] text-[#E9D1A8]/85">
