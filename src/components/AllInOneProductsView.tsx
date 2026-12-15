@@ -247,12 +247,7 @@ const Product3DCard: React.FC<{
         {/* Card Content */}
         <div className="p-5 flex-1 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8B1E2D]">
-              <span>{product.category}</span>
-              <span className="text-[#A8782E]">{media.badge}</span>
-            </div>
-
-            <div className="mt-1 flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5">
               <h2 className="font-serif-royal text-2xl font-semibold text-[#4A0E1A] leading-tight group-hover:text-[#8B1E2D] transition-colors">
                 {product.displayTitle}
               </h2>
@@ -482,23 +477,6 @@ export const AllInOneProductsView: React.FC<{
               Explore all 8 stone-milled UJAS flours, semolina, rava, and wheat bran products in one
               interactive directory—from 500 gm &amp; 1 Kg family packs to 50 Kg commercial supply.
             </p>
-
-            {/* Stat Chips matching reference header badges */}
-            <div className="mt-6 flex flex-wrap gap-3">
-              {[
-                { label: `${PRODUCTS.length} Products`, sub: 'Complete Portfolio' },
-                { label: '500 gm – 50 Kg', sub: 'Retail & Bulk Packs' },
-                { label: '100% Pure', sub: 'In-House QC Tested' },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl bg-[#4A0E1A]/80 border border-[#C9A24B]/45 backdrop-blur-md px-4 py-2.5"
-                >
-                  <div className="text-sm font-bold text-[#EBCB8B]">{stat.label}</div>
-                  <div className="text-[11px] text-[#F7EDD9]/80">{stat.sub}</div>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           {/* Right 3D Fanned Product Stage */}
