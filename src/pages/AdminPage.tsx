@@ -85,7 +85,8 @@ const FileUploadField: React.FC<{
   const [uploading, setUploading] = useState(false);
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
     if (!file) return;
     setUploading(true);
     try {
@@ -93,10 +94,13 @@ const FileUploadField: React.FC<{
       if (url) {
         onChange(url);
         onToast(isPdf ? 'PDF uploaded.' : 'Photo uploaded.');
+      } else {
+        onToast('Upload succeeded but no file URL was returned.');
       }
     } catch (err: any) {
       onToast(err?.message || 'Upload failed.');
     } finally {
+      input.value = '';
       setUploading(false);
     }
   };
@@ -264,6 +268,8 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
   const [productModalOpen, setProductModalOpen] = useState(false);
   const [editingProductSlug, setEditingProductSlug] = useState<string | null>(null);
   const [customPackInput, setCustomPackInput] = useState('');
+  const [prodFormError, setProdFormError] = useState<string | null>(null);
+  const [savingProduct, setSavingProduct] = useState(false);
   const [prodForm, setProdForm] = useState({
     display_title: '',
     name: '',
@@ -400,6 +406,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
   /* ---------------- PRODUCT SAVE ---------------- */
   const openAddProductModal = () => {
     setEditingProductSlug(null);
+    setProdFormError(null);
     setProdForm({
       display_title: '',
       name: '',
@@ -438,6 +445,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
       specList.find((s) => (s.label || '').toLowerCase().includes(key.toLowerCase()))?.value || fallback;
 
     setEditingProductSlug(p.slug);
+    setProdFormError(null);
     setProdForm({
       display_title: p.display_title || '',
       name: p.name || '',
@@ -472,6 +480,33 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
 
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
+    setProdFormError(null);
+
+    const titleTrimmed = prodForm.display_title.trim();
+    const rawSlug = (prodForm.slug.trim() || titleTrimmed)
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+    if (!titleTrimmed) {
+      const msg = 'Display Title is required.';
+      setProdFormError(msg);
+      onToast(msg);
+      return;
+    }
+    if (!rawSlug) {
+      const msg = 'URL Slug must contain letters or numbers (e.g. gold-maida).';
+      setProdFormError(msg);
+      onToast(msg);
+      return;
+    }
+    if (!prodForm.pack_sizes.length) {
+      const msg = 'Please select or add at least one pack size.';
+      setProdFormError(msg);
+      onToast(msg);
+      return;
+    }
+
     const rawSpecs = prodForm.specs_text
       .split('\n')
       .map((line) => line.trim())
@@ -502,20 +537,24 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
         return { q: q.trim(), a: rest.join('|').trim() || '' };
       });
 
+    const resolvedTagline = prodForm.tagline.trim() || `${titleTrimmed} — Pure UJAS Wheat`;
+    const resolvedShortDesc = prodForm.short_description.trim() || resolvedTagline;
+    const resolvedOverview = prodForm.overview.trim() || resolvedShortDesc;
+
     const payload = {
-      slug: prodForm.slug.trim().toLowerCase().replace(/\s+/g, '-'),
-      name: prodForm.name.trim() || prodForm.display_title.trim(),
-      display_title: prodForm.display_title.trim(),
+      slug: rawSlug,
+      name: prodForm.name.trim() || titleTrimmed,
+      display_title: titleTrimmed,
       category: prodForm.category,
-      channel_tags: prodForm.channel_tags,
-      tagline: prodForm.tagline.trim() || `${prodForm.display_title.trim()} — Pure UJAS Wheat`,
-      short_description: prodForm.short_description.trim() || prodForm.tagline.trim(),
-      overview: prodForm.overview.trim() || prodForm.short_description.trim(),
+      channel_tags: prodForm.channel_tags.length ? prodForm.channel_tags : ['Retail packs'],
+      tagline: resolvedTagline,
+      short_description: resolvedShortDesc,
+      overview: resolvedOverview,
       texture: prodForm.texture.trim() || 'Uniform premium milling',
       best_for: prodForm.best_for.trim() || 'Homes & Commercial Kitchens',
       pack_sizes: prodForm.pack_sizes,
       pack_note: prodForm.pack_note.trim(),
-      ribbon_text: prodForm.ribbon_text.trim() || prodForm.display_title.trim(),
+      ribbon_text: prodForm.ribbon_text.trim() || titleTrimmed,
       ribbon_color: prodForm.ribbon_color,
       image_url: prodForm.image_url.trim(),
       benefits: prodForm.benefits_text.split('\n').map((s) => s.trim()).filter(Boolean),
@@ -525,18 +564,23 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
       is_featured: prodForm.is_featured,
     };
 
+    setSavingProduct(true);
     try {
       if (editingProductSlug) {
         await ujasApi.updateProduct(editingProductSlug, payload);
-        onToast('Product updated.');
+        onToast('Product updated successfully.');
       } else {
         await ujasApi.createProduct(payload);
-        onToast('Product created.');
+        onToast('Product created successfully.');
       }
       setProductModalOpen(false);
       await syncAll();
     } catch (err: any) {
-      onToast(err?.message || 'Failed to save product.');
+      const msg = err?.message || 'Failed to save product.';
+      setProdFormError(msg);
+      onToast(msg);
+    } finally {
+      setSavingProduct(false);
     }
   };
 
@@ -2093,7 +2137,16 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
         subtitle="PRODUCT DETAILS"
         onClose={() => setProductModalOpen(false)}
       >
-        <form onSubmit={handleSaveProduct} className="space-y-4">
+        <form onSubmit={handleSaveProduct} noValidate className="space-y-4">
+          {prodFormError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs font-semibold text-red-800 flex items-center gap-2"
+            >
+              <span className="inline-block w-2 h-2 rounded-full bg-red-600 shrink-0" />
+              <span>{prodFormError}</span>
+            </div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block text-xs font-semibold text-[#4A0E1A] mb-1">Display Title *</label>
@@ -2170,7 +2223,7 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
             label="Product Pack Photo"
             value={prodForm.image_url}
             folder="products"
-            onChange={(url) => setProdForm({ ...prodForm, image_url: url })}
+            onChange={(url) => setProdForm((prev) => ({ ...prev, image_url: url }))}
             onToast={onToast}
           />
 
@@ -2427,11 +2480,20 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
           </div>
 
           <div className="pt-3 border-t border-[#EAE0CC] flex justify-end gap-3">
-            <button type="button" onClick={() => setProductModalOpen(false)} className="rounded-xl border border-[#D8C3A5] px-5 py-2.5 text-xs font-semibold cursor-pointer">
+            <button
+              type="button"
+              disabled={savingProduct}
+              onClick={() => setProductModalOpen(false)}
+              className="rounded-xl border border-[#D8C3A5] px-5 py-2.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
+            >
               Cancel
             </button>
-            <button type="submit" className="btn-gold rounded-xl px-6 py-2.5 text-xs font-semibold cursor-pointer">
-              Save
+            <button
+              type="submit"
+              disabled={savingProduct}
+              className="btn-gold rounded-xl px-6 py-2.5 text-xs font-semibold cursor-pointer disabled:opacity-60"
+            >
+              {savingProduct ? 'Saving...' : editingProductSlug ? 'Update Product' : 'Create Product'}
             </button>
           </div>
         </form>

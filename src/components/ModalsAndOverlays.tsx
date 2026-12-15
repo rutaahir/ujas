@@ -1,13 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Search, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Search, X } from 'lucide-react';
 import { PRODUCTS, SITE_CONFIG } from '../data/siteData';
 import { useSiteData } from '../context/SiteDataContext';
 import { ujasApi } from '../services/api';
 import { searchSite, validateEnquiryForm, type EnquiryPayload } from '../utils/appLogic';
 
+export type ToastVariant = 'success' | 'error' | 'info';
+
 export interface ToastItem {
   id: number;
   message: string;
+  variant?: ToastVariant;
 }
 
 export const ToastContainer: React.FC<{ toasts: ToastItem[]; onDismiss: (id: number) => void }> = ({
@@ -16,27 +19,49 @@ export const ToastContainer: React.FC<{ toasts: ToastItem[]; onDismiss: (id: num
 }) => (
   <div
     aria-live="polite"
-    className="fixed top-20 right-4 z-[85] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"
+    className="fixed top-5 right-4 z-[110] flex flex-col gap-2.5 max-w-md w-[calc(100vw-2rem)] pointer-events-none"
   >
-    {toasts.map((t) => (
-      <div
-        key={t.id}
-        className="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#2E0710] text-[#FBF5E8] border border-[#D9B26A]/70 shadow-2xl animate-fade-rise"
-      >
-        <div className="flex items-center gap-2.5 text-sm">
-          <CheckCircle2 className="w-4 h-4 text-[#EBCB8B] shrink-0" />
-          <span>{t.message}</span>
-        </div>
-        <button
-          type="button"
-          onClick={() => onDismiss(t.id)}
-          aria-label="Dismiss notification"
-          className="text-[#EBCB8B]/80 hover:text-[#FBF5E8]"
+    {toasts.map((t) => {
+      const variant: ToastVariant =
+        t.variant ||
+        (/fail|error|invalid|required|unable|denied|unauthorized|not found|400|403|404|500/i.test(t.message)
+          ? 'error'
+          : 'success');
+      const isError = variant === 'error';
+      const isInfo = variant === 'info';
+      return (
+        <div
+          key={t.id}
+          role={isError ? 'alert' : 'status'}
+          className={`pointer-events-auto flex items-start justify-between gap-3 px-4 py-3.5 rounded-xl shadow-2xl border backdrop-blur-sm animate-fade-rise ${
+            isError
+              ? 'bg-[#3B0A12] text-[#FFF1F2] border-red-400/70'
+              : isInfo
+                ? 'bg-[#2E0710] text-[#FBF5E8] border-[#D9B26A]/70'
+                : 'bg-[#1D3524] text-[#F4FBF6] border-emerald-400/60'
+          }`}
         >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
-    ))}
+          <div className="flex items-start gap-2.5 text-sm leading-snug">
+            {isError ? (
+              <AlertCircle className="w-4 h-4 text-red-300 shrink-0 mt-0.5" />
+            ) : isInfo ? (
+              <Info className="w-4 h-4 text-[#EBCB8B] shrink-0 mt-0.5" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+            )}
+            <span className="font-medium break-words">{t.message}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => onDismiss(t.id)}
+            aria-label="Dismiss notification"
+            className="text-white/70 hover:text-white shrink-0 mt-0.5 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      );
+    })}
   </div>
 );
 

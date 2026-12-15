@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  CustomCursor,
   FloatingDock,
   Footer,
   Header,
@@ -15,6 +14,7 @@ import {
   SearchOverlay,
   ToastContainer,
   type ToastItem,
+  type ToastVariant,
 } from './components/ModalsAndOverlays';
 import { HomePage } from './pages/HomePage';
 import {
@@ -72,12 +72,12 @@ export function App() {
   const [generalAppOpen, setGeneralAppOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
-  const pushToast = useCallback((message: string) => {
+  const pushToast = useCallback((message: string, variant?: ToastVariant) => {
     const id = Date.now() + Math.floor(Math.random() * 1000);
-    setToasts((prev) => [...prev, { id, message }]);
+    setToasts((prev) => [...prev, { id, message, variant }]);
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4500);
+    }, 5000);
   }, []);
 
   const dismissToast = useCallback((id: number) => {
@@ -244,7 +244,6 @@ export function App() {
         {preloaderVisible && <Preloader onDone={() => setPreloaderVisible(false)} />}
         <PageTransitionCurtain active={transitioning} />
         <ScrollProgressBar progress={scrollProgress} />
-        <CustomCursor />
 
         {route.page !== 'admin' && (
           <Header

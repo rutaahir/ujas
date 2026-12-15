@@ -5,9 +5,10 @@ from PIL import Image
 from django.core.files.base import ContentFile
 from django.db.models import Q
 from django.http import HttpResponse
-from rest_framework import viewsets
+from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
+from rest_framework.response import Response
 
 from apps.core.exceptions import api_error, api_success
 from apps.core.middleware import record_audit
@@ -64,13 +65,17 @@ class ProductViewSet(viewsets.ModelViewSet):
         title = (data.get('display_title') or data.get('name') or '').strip()
         existing = None
         if slug:
-            existing = Product.objects.filter(slug__iexact=slug, is_archived=False).first()
+            existing = Product.all_objects.filter(slug__iexact=slug).first()
         if not existing and title:
             existing = Product.objects.filter(
                 Q(display_title__iexact=title) | Q(name__iexact=title),
                 is_archived=False,
             ).first()
         if existing:
+            if existing.deleted_at is not None:
+                existing.restore()
+            if existing.is_archived:
+                existing.is_archived = False
             incoming_packs = data.get('pack_sizes') or []
             if isinstance(incoming_packs, list) and incoming_packs:
                 merged_packs = list(existing.pack_sizes or [])
@@ -188,38 +193,6 @@ class MediaAssetViewSet(viewsets.ModelViewSet):
         if q:
             qs = qs.filter(Q(title__icontains=q) | Q(alt_text__icontains=q))
         return qs
-
-    def create(self, request, *args, **kwargs):
-        data = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
-        slug = (data.get('slug') or '').strip().lower()
-        title = (data.get('display_title') or data.get('name') or '').strip()
-        existing = None
-        if slug:
-            existing = Product.objects.filter(slug__iexact=slug, is_archived=False).first()
-        if not existing and title:
-            existing = Product.objects.filter(
-                Q(display_title__iexact=title) | Q(name__iexact=title),
-                is_archived=False,
-            ).first()
-        if existing:
-            incoming_packs = data.get('pack_sizes') or []
-            if isinstance(incoming_packs, list) and incoming_packs:
-                merged_packs = list(existing.pack_sizes or [])
-                for sz in incoming_packs:
-                    if sz and sz not in merged_packs:
-                        merged_packs.append(sz)
-                existing.pack_sizes = merged_packs
-            for field in ('pack_note', 'tagline', 'short_description', 'overview', 'texture', 'best_for', 'ribbon_text', 'image_url'):
-                val = data.get(field)
-                if isinstance(val, str) and val.strip():
-                    setattr(existing, field, val.strip())
-            if isinstance(data.get('specifications'), list) and data.get('specifications'):
-                existing.specifications = data['specifications']
-            existing.save()
-            record_audit(request, 'UPDATE', 'Product', existing.id, f'Merged pack sizes into existing product {existing.display_title}')
-            serializer = self.get_serializer(existing)
-            return Response(serializer.data, status=status.HTTP_200_OK)
-        return super().create(request, *args, **kwargs)
 
     def perform_create(self, serializer):
         file_obj = self.request.FILES.get('file')

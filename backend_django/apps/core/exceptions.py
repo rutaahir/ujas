@@ -21,8 +21,14 @@ def custom_exception_handler(exc, context):
     if response is not None:
         detail = response.data
         msg = 'Request failed'
-        if isinstance(detail, dict) and 'detail' in detail:
-            msg = str(detail['detail'])
+        if isinstance(detail, dict):
+            if 'detail' in detail:
+                msg = str(detail['detail'])
+            else:
+                for key, val in detail.items():
+                    first = val[0] if isinstance(val, list) and val else val
+                    msg = f'{key}: {first}'
+                    break
         elif isinstance(detail, list) and detail:
             msg = str(detail[0])
         response.data = {
