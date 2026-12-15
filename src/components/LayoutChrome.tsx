@@ -683,7 +683,6 @@ export const Header: React.FC<{
 
 export const Footer: React.FC = () => {
   const { siteConfig: SITE_CONFIG, products: dbProducts } = useSiteData();
-  const footerProducts = dbProducts.length > 0 ? dbProducts : PRODUCTS;
   return (
   <footer className="relative bg-gradient-to-b from-[#2E0710] via-[#3A0A15] to-[#26050C] text-[#FBF5E8] pb-20 md:pb-0">
     <div className="w-[90%] mx-auto pt-16 pb-10">
@@ -726,12 +725,12 @@ export const Footer: React.FC = () => {
           </h3>
           <ul className="space-y-2.5 text-sm text-[#F7EDD9]/80">
             {[
-              { label: 'Home', href: '#/home' },
-              { label: 'About Us', href: '#/about' },
-              { label: 'All Products', href: '#/products' },
-              { label: 'Quality', href: '#/quality' },
-              { label: 'Export', href: '#/export' },
-              { label: 'Contact Us', href: '#/contact' },
+              { label: 'Home', href: '/' },
+              { label: 'About Us', href: '/about' },
+              { label: 'All Products', href: '/products' },
+              { label: 'Quality', href: '/quality' },
+              { label: 'Export', href: '/export' },
+              { label: 'Contact Us', href: '/contact' },
             ].map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="hover:text-[#EBCB8B] transition-colors">
@@ -748,9 +747,9 @@ export const Footer: React.FC = () => {
             Products
           </h3>
           <ul className="space-y-2.5 text-sm text-[#F7EDD9]/80">
-            {footerProducts.map((p) => (
+            {dbProducts.map((p) => (
               <li key={p.slug}>
-                <a href={`#/product/${p.slug}`} className="hover:text-[#EBCB8B] transition-colors">
+                <a href={`/product/${p.slug}`} className="hover:text-[#EBCB8B] transition-colors">
                   {(p.displayTitle || p.name).replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim()}
                 </a>
               </li>
