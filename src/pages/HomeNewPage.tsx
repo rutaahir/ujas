@@ -283,7 +283,9 @@ export const HomeNewPage: React.FC<{
                     aria-label={isCenter ? `Open ${item.label}` : `Bring ${item.label} to center`}
                     onClick={() => {
                       if (isCenter) {
-                        window.location.href = `/products/${item.slug}`;
+                        const target = `/product/${item.slug}`;
+                        window.history.pushState(null, '', target);
+                        window.dispatchEvent(new PopStateEvent('popstate'));
                       } else {
                         setCenterIdx(idx);
                       }

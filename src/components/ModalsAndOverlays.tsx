@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Search, X } from 'lucide-react';
 import { PRODUCTS, SITE_CONFIG } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 import { ujasApi } from '../services/api';
 import { searchSite, validateEnquiryForm, type EnquiryPayload } from '../utils/appLogic';
 
@@ -147,6 +148,8 @@ export const EnquiryModal: React.FC<{
     quantity: '',
     message: '',
   });
+  const { products: dbProducts } = useSiteData();
+  const dbProductsList = dbProducts.length > 0 ? dbProducts : PRODUCTS;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -305,9 +308,9 @@ export const EnquiryModal: React.FC<{
                     onChange={(e) => setForm({ ...form, product: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
                   >
-                    {PRODUCTS.map((p) => (
-                      <option key={p.slug} value={p.displayTitle}>
-                        {p.displayTitle} ({p.name})
+                    {dbProductsList.map((p: any) => (
+                      <option key={p.slug} value={p.displayTitle || p.name}>
+                        {(p.displayTitle || p.name).replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim()}
                       </option>
                     ))}
                     <option value="Mixed Bulk Order">Mixed Bulk Order</option>

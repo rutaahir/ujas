@@ -645,7 +645,6 @@ export const AdminPage: React.FC<{ onToast: (msg: string) => void }> = ({ onToas
         { id: 'recipes', label: 'Recipes', icon: UtensilsCrossed, badge: recipes.length },
         { id: 'infrastructure', label: 'Infrastructure', icon: Factory, badge: infrastructure.length },
         { id: 'jobs', label: 'Careers', icon: Briefcase, badge: jobs.length },
-        { id: 'brochure', label: 'Brochure', icon: BookOpen, badge: brochure.length },
         { id: 'cms', label: 'CMS Sections', icon: Layers, badge: cmsSections.length },
         { id: 'media', label: 'Media Library', icon: ImageIcon, badge: media.length },
       ],

@@ -1,13 +1,11 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ScrollReveal } from './ScrollMotion';
-import { WheatDivider } from './Ornaments';
 import araxxaLogo from '../assets/images/logos/araxxa-logo.png';
 import viyaLogo from '../assets/images/logos/viya-logo.png';
 
 /**
- * Clean Frameless Corporate Identity Showcase — Viya Group of Companies & Araxxa Foods Private Limited
- * Displays only both logos, names, and taglines with no containers, badges, buttons, or extra content.
+ * Single-Row Executive Brand Heritage Showcase — UJAS · Viya Group of Companies · Araxxa Foods Private Limited
  */
 export const AraxxaBrandSection: React.FC<{
   onOpenEnquiry?: () => void;
@@ -15,74 +13,85 @@ export const AraxxaBrandSection: React.FC<{
   return (
     <section
       aria-labelledby="araxxa-parent-heading"
-      className="relative py-16 sm:py-24 bg-gradient-to-b from-[#FBF6EB] via-[#F7EFE0] to-[#F4E9D3] overflow-hidden border-t border-[#C9A24B]/35"
+      className="relative py-12 sm:py-16 bg-gradient-to-b from-[#FBF6EB] via-[#F7EFE0] to-[#F3E7CF] overflow-hidden border-t border-[#C9A24B]/35"
     >
       {/* Subtle Ambient Gold & Emerald Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#C9A24B]/12 blur-3xl"
+        className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-[#C9A24B]/12 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#2E7D32]/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-[#4A0E1A]/10 blur-3xl"
       />
 
       <div className="relative z-10 w-[90%] mx-auto">
         <ScrollReveal direction="up">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <h2
-              id="araxxa-parent-heading"
-              className="font-serif-royal font-semibold text-3xl sm:text-4xl lg:text-5xl text-[#4A0E1A] leading-tight"
-            >
-              UJAS is a Brand by Araxxa Foods
-            </h2>
-            <p className="mt-2.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#7A4B2A]">
-              A Proud Venture Under Viya Group of Companies
-            </p>
-            <WheatDivider className="mt-4" />
-          </div>
-        </ScrollReveal>
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-6">
+            {/* Column 1: Headline */}
+            <div className="text-center lg:text-left lg:w-[32%] shrink-0">
+              <h2
+                id="araxxa-parent-heading"
+                className="font-serif-royal font-semibold text-2xl sm:text-3xl xl:text-[2.15rem] text-[#4A0E1A] leading-tight"
+              >
+                UJAS is a Brand by <span className="italic text-[#8B1E2D]">Araxxa Foods</span>
+              </h2>
+              <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A4B2A]">
+                A Proud Venture Under Viya Group of Companies
+              </p>
+            </div>
 
-        {/* Frameless Dual Logo, Name & Tagline Showcase */}
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-0 items-center">
-          {/* Viya Group of Companies */}
-          <ScrollReveal direction="left">
-            <div className="flex flex-col items-center text-center px-4 sm:px-10 md:border-r border-[#C9A24B]/40">
+            {/* Vertical Divider */}
+            <span
+              aria-hidden="true"
+              className="hidden lg:block w-px h-20 bg-gradient-to-b from-transparent via-[#C9A24B]/65 to-transparent shrink-0"
+            />
+
+            {/* Column 2: Viya Group of Companies */}
+            <div className="flex items-center justify-center gap-4 lg:w-[32%] text-left">
               <motion.img
                 src={viyaLogo}
                 alt="Viya Group of Companies"
-                animate={{ y: [0, -5, 0] }}
+                animate={{ y: [0, -3, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_12px_22px_rgba(31,64,35,0.14)]"
+                className="h-14 sm:h-16 w-auto shrink-0 object-contain drop-shadow-[0_8px_16px_rgba(31,64,35,0.14)]"
               />
-              <h3 className="mt-5 font-serif-royal text-2xl sm:text-3xl font-semibold text-[#1E3B21]">
-                Viya Group of Companies
-              </h3>
-              <p className="mt-1.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#557A46]">
-                Devoted to Renewable Energy &amp; Sustainable Futures
-              </p>
+              <div>
+                <h3 className="font-serif-royal text-lg sm:text-xl font-semibold text-[#1E3B21] leading-snug">
+                  Viya Group of Companies
+                </h3>
+                <p className="mt-0.5 text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#557A46] leading-snug">
+                  Devoted to Renewable Energy &amp; Sustainable Futures
+                </p>
+              </div>
             </div>
-          </ScrollReveal>
 
-          {/* Araxxa Foods Private Limited */}
-          <ScrollReveal direction="right">
-            <div className="flex flex-col items-center text-center px-4 sm:px-10">
+            {/* Vertical Divider */}
+            <span
+              aria-hidden="true"
+              className="hidden lg:block w-px h-20 bg-gradient-to-b from-transparent via-[#C9A24B]/65 to-transparent shrink-0"
+            />
+
+            {/* Column 3: Araxxa Foods Private Limited */}
+            <div className="flex items-center justify-center gap-4 lg:w-[32%] text-left">
               <motion.img
                 src={araxxaLogo}
                 alt="Araxxa Foods Private Limited"
-                animate={{ y: [0, -5, 0] }}
+                animate={{ y: [0, -3, 0] }}
                 transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_12px_22px_rgba(74,14,26,0.16)]"
+                className="h-14 sm:h-16 w-auto shrink-0 object-contain drop-shadow-[0_8px_16px_rgba(74,14,26,0.16)]"
               />
-              <h3 className="mt-5 font-serif-royal text-2xl sm:text-3xl font-semibold text-[#4A0E1A]">
-                Araxxa Foods Private Limited
-              </h3>
-              <p className="mt-1.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#8B1E2D]">
-                The Goodness of Every Grain · Since 2016
-              </p>
+              <div>
+                <h3 className="font-serif-royal text-lg sm:text-xl font-semibold text-[#4A0E1A] leading-snug">
+                  Araxxa Foods Private Limited
+                </h3>
+                <p className="mt-0.5 text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8B1E2D] leading-snug">
+                  The Goodness of Every Grain · Since 2016
+                </p>
+              </div>
             </div>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

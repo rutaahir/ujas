@@ -38,15 +38,7 @@ export function resolveProductPackImage(name: string): string | null {
   return null;
 }
 
-export function resolveProductBackImage(name: string): string | null {
-  const n = name.toLowerCase();
-  if (n.includes('tandoori') || n.includes('bran') || n.includes('rava')) return null;
-  if (n.includes('20 kg') || n.includes('30') || n.includes('50') || n.includes('new pack') || n.includes('non-branded') || n.includes('non branded')) {
-    return null;
-  }
-  if (n.includes('chakki')) return chakkiAttaBack;
-  if (n.includes('maida')) return goldMaidaBack;
-  if (n.includes('sooji')) return soojiBack;
+export function resolveProductBackImage(_name: string): string | null {
   return null;
 }
 

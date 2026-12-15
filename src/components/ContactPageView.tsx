@@ -355,8 +355,8 @@ export const ContactPageView: React.FC<{
                           Get In Touch
                         </h2>
                       </div>
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#5B0F1D] to-[#2B040A] border border-[#DFB262] flex items-center justify-center shadow-md shrink-0">
-                        <UjasLogo size="sm" />
+                      <div className="shrink-0">
+                        <UjasLogo size="sm" lightText={false} noBg />
                       </div>
                     </div>
 
@@ -550,9 +550,13 @@ export const ContactPageView: React.FC<{
                       <h2 className="font-serif-royal text-xl font-semibold text-[#F6DC9D]">
                         Call Us
                       </h2>
-                      <p className="text-xs sm:text-[13px] text-[#F7EDD9]/88 mt-1 tabular-nums leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-[#F7EDD9]/88 mt-1 tabular-nums leading-relaxed flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <a href={`tel:${SITE_CONFIG.phonePrimaryRaw}`} className="hover:text-[#F6DC9D] transition-colors">
                           {SITE_CONFIG.phonePrimary}
+                        </a>
+                        <span aria-hidden="true" className="text-[#EBCB8B]/65">/</span>
+                        <a href="tel:+919081255449" className="hover:text-[#F6DC9D] transition-colors">
+                          +91 90812 55449
                         </a>
                       </p>
                     </div>
@@ -628,7 +632,7 @@ export const ContactPageView: React.FC<{
                 <img
                   src={contactHandshakeImg}
                   alt="Trusted business partnership handshake at Araxxa Foods"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  className="w-full h-full object-cover object-[center_58%] scale-[1.06] transition-transform duration-700 hover:scale-110"
                 />
                 {/* Convex parchment curve blending cleanly into right content column */}
                 <svg
@@ -684,40 +688,6 @@ export const ContactPageView: React.FC<{
             </div>
           </ScrollReveal>
 
-          {/* ====================================================================
-              4. CORPORATE BROCHURE DOWNLOAD CARD (ELEGANT & USER-FRIENDLY)
-          ==================================================================== */}
-          <ScrollReveal direction="up" delay={0.08}>
-            <div className="mt-8 rounded-2xl bg-gradient-to-r from-[#3D0A14] via-[#53101D] to-[#340710] border border-[#C9A24B]/65 p-6 sm:p-8 shadow-[0_20px_48px_-16px_rgba(46,7,16,0.45)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-[#FBF5E8]">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#EBCB8B]/15 border border-[#EBCB8B]/55 text-[#EBCB8B] flex items-center justify-center shrink-0">
-                  <BookOpen className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#EBCB8B]">
-                    OFFICIAL CORPORATE BROCHURE
-                  </p>
-                  <h2 className="font-serif-royal text-2xl sm:text-3xl font-semibold text-white mt-0.5">
-                    {brochureItem?.title || 'UJAS & Araxxa Foods Product Catalogue'}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#F7EDD9]/80 mt-1 max-w-2xl">
-                    Download our complete product specifications, pack sizes, quality certifications, and B2B / export supply overview in PDF format.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleDownloadBrochure}
-                  className="btn-gold inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold shadow-lg hover:brightness-105 transition-all cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Brochure</span>
-                </button>
-              </div>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
     </div>

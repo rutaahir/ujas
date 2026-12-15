@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Download,
   ExternalLink,
+  Eye,
   Factory,
   FileText,
   ShieldCheck,
@@ -599,86 +600,34 @@ export const AboutPageView: React.FC = () => {
             </div>
           </ScrollReveal>
 
-          {/* 3 Compact Official PDF Certificate Cards */}
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* 3 Clean Full-Certificate Preview Cards + Eye Icon Only */}
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
             {OFFICIAL_CERTIFICATES.map((cert, idx) => (
               <ScrollReveal key={cert.id} direction="up" delay={idx * 0.08}>
                 <motion.div
                   whileHover={{ y: -5 }}
                   transition={{ duration: 0.25, ease: 'easeOut' }}
-                  className="group h-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#3E0914] to-[#2B050D] border border-[#D9B26A]/50 hover:border-[#EBCB8B] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.55)] flex flex-col"
+                  className="group relative rounded-2xl overflow-hidden bg-white border-2 border-[#D9B26A]/65 hover:border-[#EBCB8B] shadow-[0_18px_38px_-14px_rgba(0,0,0,0.58)] aspect-[3/4] w-full"
                 >
-                  {/* Compact Live PDF Preview Thumbnail */}
-                  <div
-                    onClick={() => setSelectedCert(cert)}
-                    className="relative h-44 sm:h-48 w-full bg-[#FFFDF8] overflow-hidden border-b border-[#C9A24B]/35 cursor-pointer"
+                  <iframe
+                    src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+                    title={cert.title}
+                    className="w-full h-full pointer-events-none select-none bg-white"
+                  />
+
+                  {/* Clickable Overlay + Centered/Corner Eye Icon to Open Full Certificate in New Tab */}
+                  <a
+                    href={cert.pdfUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View full ${cert.title} in a new tab`}
+                    title={`View full ${cert.title} in a new tab`}
+                    className="absolute inset-0 bg-[#2E0710]/0 group-hover:bg-[#2E0710]/20 transition-colors flex items-end justify-end p-3.5"
                   >
-                    <iframe
-                      src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-                      title={`${cert.title} PDF Preview`}
-                      className="w-full h-[155%] -top-1 relative pointer-events-none select-none transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24050B]/70 via-transparent to-[#24050B]/20"
-                    />
-                    <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-[#24050B]/90 border border-[#EBCB8B]/55 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#EBCB8B] shadow">
-                      <FileText className="w-2.5 h-2.5" />
-                      {cert.badge}
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#4A0E1A]/95 border border-[#EBCB8B]/85 text-[#EBCB8B] shadow-xl transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#EBCB8B] group-hover:text-[#2E0710]">
+                      <Eye className="w-5 h-5" />
                     </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedCert(cert);
-                      }}
-                      className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#F0D594] to-[#C89C3C] text-[#2E0710] font-semibold text-[11px] px-3 py-1 shadow-md group-hover:scale-105 transition-transform cursor-pointer"
-                    >
-                      <span>View PDF</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </button>
-                  </div>
-
-                  {/* Compact Certificate Metadata */}
-                  <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
-                    <div>
-                      <div className="flex items-start gap-2">
-                        <ShieldCheck className="w-4 h-4 text-[#EBCB8B] shrink-0 mt-0.5" />
-                        <h3 className="font-serif-royal text-lg font-semibold text-[#F6DF9F] leading-snug">
-                          {cert.title}
-                        </h3>
-                      </div>
-                      <p className="mt-1 text-[11px] text-[#F7EDD9]/75 line-clamp-1">
-                        {cert.authority}
-                      </p>
-                    </div>
-
-                    <div className="pt-2.5 border-t border-[#C9A24B]/20 space-y-1.5">
-                      <div className="text-[11px] font-semibold text-[#EBCB8B] truncate">
-                        {cert.referenceCode}
-                      </div>
-                      <div className="text-[10.5px] text-[#F7EDD9]/65 truncate">{cert.validity}</div>
-                      <div className="pt-1 flex items-center justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCert(cert)}
-                          className="text-[11px] font-semibold text-[#F5DEB0] hover:text-white underline underline-offset-4 cursor-pointer"
-                        >
-                          Inspect
-                        </button>
-                        <a
-                          href={cert.pdfUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          download
-                          className="inline-flex items-center gap-1 rounded-full border border-[#EBCB8B]/40 px-2.5 py-1 text-[10.5px] font-semibold text-[#EBCB8B] hover:bg-[#EBCB8B] hover:text-[#2E0710] transition-colors"
-                        >
-                          <Download className="w-3 h-3" />
-                          <span>PDF</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
+                  </a>
                 </motion.div>
               </ScrollReveal>
             ))}

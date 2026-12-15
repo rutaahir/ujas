@@ -682,7 +682,8 @@ export const Header: React.FC<{
 };
 
 export const Footer: React.FC = () => {
-  const { siteConfig: SITE_CONFIG } = useSiteData();
+  const { siteConfig: SITE_CONFIG, products: dbProducts } = useSiteData();
+  const footerProducts = dbProducts.length > 0 ? dbProducts : PRODUCTS;
   return (
   <footer className="relative bg-gradient-to-b from-[#2E0710] via-[#3A0A15] to-[#26050C] text-[#FBF5E8] pb-20 md:pb-0">
     <div className="w-[90%] mx-auto pt-16 pb-10">
@@ -747,10 +748,10 @@ export const Footer: React.FC = () => {
             Products
           </h3>
           <ul className="space-y-2.5 text-sm text-[#F7EDD9]/80">
-            {PRODUCTS.map((p) => (
+            {footerProducts.map((p) => (
               <li key={p.slug}>
                 <a href={`#/product/${p.slug}`} className="hover:text-[#EBCB8B] transition-colors">
-                  {p.name}
+                  {(p.displayTitle || p.name).replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim()}
                 </a>
               </li>
             ))}
@@ -779,12 +780,21 @@ export const Footer: React.FC = () => {
                 <span className="block text-[11px] uppercase tracking-[0.18em] text-[#D9B26A]">
                   Phone
                 </span>
-                <a
-                  href={`tel:${SITE_CONFIG.phonePrimaryRaw}`}
-                  className="hover:text-[#EBCB8B] transition-colors tabular-nums"
-                >
-                  {SITE_CONFIG.phonePrimary}
-                </a>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <a
+                    href={`tel:${SITE_CONFIG.phonePrimaryRaw}`}
+                    className="hover:text-[#EBCB8B] transition-colors tabular-nums"
+                  >
+                    {SITE_CONFIG.phonePrimary}
+                  </a>
+                  <span aria-hidden="true" className="text-[#D9B26A]/70">/</span>
+                  <a
+                    href="tel:+919081255449"
+                    className="hover:text-[#EBCB8B] transition-colors tabular-nums"
+                  >
+                    +91 90812 55449
+                  </a>
+                </div>
               </div>
               <div>
                 <span className="block text-[11px] uppercase tracking-[0.18em] text-[#D9B26A]">
@@ -824,10 +834,8 @@ export const FloatingDock: React.FC<{
   scrollProgress: number;
   onOpenEnquiry: () => void;
 }> = ({ scrollProgress, onOpenEnquiry }) => {
-  const { siteConfig: SITE_CONFIG, brochurePages } = useSiteData();
+  const { siteConfig: SITE_CONFIG } = useSiteData();
   const ringOffset = 113 - (113 * Math.min(100, scrollProgress)) / 100;
-  const rawBrochureUrl = brochurePages.find((b) => b.pdfUrl)?.pdfUrl || '/api/v1/cms/brochure/download/';
-  const brochurePdfUrl = rawBrochureUrl.replace(/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?/i, '');
 
   return (
     <>
@@ -856,21 +864,12 @@ export const FloatingDock: React.FC<{
             icon: <MessageCircle className="w-4 h-4" />,
             external: true,
           },
-          {
-            label: 'Download Corporate Brochure PDF',
-            short: 'Brochure',
-            href: brochurePdfUrl,
-            icon: <Download className="w-4 h-4" />,
-            external: true,
-            download: 'UJAS-Corporate-Brochure.pdf',
-          },
         ].map((item) => (
           <a
             key={item.short}
             href={item.href}
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noreferrer' : undefined}
-            download={item.download}
             aria-label={item.label}
             className="group relative w-11 h-11 rounded-full bg-[#4A0E1A]/95 border border-[#D9B26A]/65 text-[#EBCB8B] shadow-lg flex items-center justify-center hover:bg-[#C9A24B] hover:text-[#2E0710] transition-all"
           >
@@ -908,8 +907,8 @@ export const FloatingDock: React.FC<{
         </button>
       )}
 
-      {/* Mobile Compact Sticky Action Bar (Enquire / Call / WhatsApp / Brochure) */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#2E0710]/96 backdrop-blur-md border-t border-[#C9A24B]/45 px-2.5 py-2 grid grid-cols-4 gap-1.5">
+      {/* Mobile Compact Sticky Action Bar (Enquire / Call / WhatsApp) */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#2E0710]/96 backdrop-blur-md border-t border-[#C9A24B]/45 px-2.5 py-2 grid grid-cols-3 gap-1.5">
         <button
           type="button"
           onClick={onOpenEnquiry}
@@ -932,16 +931,6 @@ export const FloatingDock: React.FC<{
         >
           <MessageCircle className="w-3 h-3 text-[#EBCB8B]" />
           Chat
-        </a>
-        <a
-          href={brochurePdfUrl}
-          target="_blank"
-          rel="noreferrer"
-          download="UJAS-Corporate-Brochure.pdf"
-          className="rounded-full py-2 text-[11px] font-medium text-[#EBCB8B] bg-[#4A0E1A] border border-[#D9B26A]/45 flex items-center justify-center gap-1 whitespace-nowrap"
-        >
-          <Download className="w-3 h-3" />
-          PDF
         </a>
       </div>
     </>

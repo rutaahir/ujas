@@ -122,6 +122,9 @@ const NotchedFrameCorner: React.FC<{ pos: 'tl' | 'tr' | 'bl' | 'br' }> = ({ pos 
  * Minimal Luxury Product Showcase Card:
  * Shows ONLY Front + Back flippable product image & impressive product name below.
  */
+const stripBrackets = (name: string) =>
+  name.replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim();
+
 const MinimalProductShowcaseCard: React.FC<{
   slug: string;
   title: string;
@@ -137,7 +140,9 @@ const MinimalProductShowcaseCard: React.FC<{
   return (
     <motion.article
       onClick={() => {
-        window.location.hash = `#/product/${slug}`;
+        const target = `/product/${slug}`;
+        window.history.pushState(null, '', target);
+        window.dispatchEvent(new PopStateEvent('popstate'));
       }}
       whileHover={{ y: -8, scale: 1.03 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -384,7 +389,7 @@ export const OurProductsSection: React.FC = () => {
                     <MinimalProductShowcaseCard
                       key={`${prod.slug}-${idx}`}
                       slug={prod.slug}
-                      title={prod.displayTitle || prod.name}
+                      title={stripBrackets(prod.displayTitle || prod.name)}
                       frontImage={frontImg}
                       backImage={backImg}
                       visibilityClass={visibilityClass}

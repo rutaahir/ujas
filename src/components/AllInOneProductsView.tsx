@@ -45,16 +45,23 @@ import dhoklaImg from '../assets/images/recipe-dhokla-hd.jpg';
 import naanImg from '../assets/images/recipe-naan-hd.jpg';
 import chakkiMillImg from '../assets/images/chakki-mill-hd.png';
 import warehouseImg from '../assets/images/infra-warehouse-hd.jpg';
+import heroBgSceneImg from '../assets/images/hero-bg-scene.jpg';
 
 const PRODUCT_MEDIA: Record<string, { bg: string; pouch: string; badge: string }> = {
-  'chakki-atta': { bg: rotisImg, pouch: chakkiPouchImg, badge: '1 Kg – 25 Kg' },
-  'maida-gold': { bg: purisImg, pouch: goldMaidaPouchImg, badge: '500 gm – 25 Kg' },
+  'chakki-atta': { bg: rotisImg, pouch: chakkiPouchImg, badge: '1 Kg – 50 Kg' },
+  'maida-gold': { bg: naanImg, pouch: goldMaidaPouchImg, badge: '500 gm – 50 Kg' },
   'bakery-maida': { bg: naanImg, pouch: goldMaidaPouchImg, badge: '25 Kg – 50 Kg' },
-  sooji: { bg: halwaImg, pouch: soojiPouchImg, badge: '500 gm & 25 Kg' },
-  'upma-rava': { bg: upmaImg, pouch: soojiPouchImg, badge: '500 gm – 10 Kg' },
+  sooji: { bg: halwaImg, pouch: soojiPouchImg, badge: '500 gm – 50 Kg' },
+  'sooji-non-branded': { bg: dhoklaImg, pouch: soojiPouchImg, badge: '50 Kg Bulk' },
+  rava: { bg: upmaImg, pouch: soojiPouchImg, badge: '30 Kg – 50 Kg' },
+  'upma-rava': { bg: upmaImg, pouch: soojiPouchImg, badge: '30 Kg – 50 Kg' },
+  'tandoori-atta': { bg: purisImg, pouch: chakkiPouchImg, badge: '30 Kg – 50 Kg' },
+  'bran-plus': { bg: heroBgSceneImg, pouch: chakkiPouchImg, badge: '39 Kg' },
+  'bran-double-plus': { bg: chakkiMillImg, pouch: chakkiPouchImg, badge: '49 Kg' },
+  'delux-fiber-bran': { bg: warehouseImg, pouch: chakkiPouchImg, badge: '49 Kg' },
   'r-atta-panipuri': { bg: dhoklaImg, pouch: chakkiPouchImg, badge: '25 Kg Bulk' },
-  'high-fiber-tandoori-atta': { bg: chakkiMillImg, pouch: chakkiPouchImg, badge: '10 Kg – 25 Kg' },
-  'delux-fiber-wheat-bran': { bg: warehouseImg, pouch: chakkiPouchImg, badge: '40 Kg Sack' },
+  'high-fiber-tandoori-atta': { bg: purisImg, pouch: chakkiPouchImg, badge: '30 Kg – 50 Kg' },
+  'delux-fiber-wheat-bran': { bg: warehouseImg, pouch: chakkiPouchImg, badge: '49 Kg' },
 };
 
 const CATEGORY_OPTIONS = [
@@ -131,7 +138,9 @@ const Product3DCard: React.FC<{
     >
       <motion.article
         onClick={() => {
-          window.location.hash = `#/product/${product.slug}`;
+          const target = `/product/${product.slug}`;
+          window.history.pushState(null, '', target);
+          window.dispatchEvent(new PopStateEvent('popstate'));
         }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -156,19 +165,6 @@ const Product3DCard: React.FC<{
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#2E0710] via-[#2E0710]/35 to-[#2E0710]/25"
           />
-
-          {/* Top-Left Status Badge */}
-          <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
-            <span
-              className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] shadow-md ${
-                isBulkOnly
-                  ? 'bg-[#4A0E1A] text-[#EBCB8B] border border-[#EBCB8B]/45'
-                  : 'bg-[#1F4023] text-[#FBF5E8] border border-[#EBCB8B]/35'
-              }`}
-            >
-              {isBulkOnly ? 'BULK / B2B' : 'RETAIL & B2B'}
-            </span>
-          </div>
 
           {/* Top-Right Quick Action Buttons */}
           <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
@@ -246,14 +242,6 @@ const Product3DCard: React.FC<{
               )}
             </div>
           </motion.div>
-
-          {/* Bottom-Left Texture / Pack Pill */}
-          <div className="absolute bottom-3 left-3 z-20 max-w-[60%]">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#2E0710]/85 border border-[#C9A24B]/50 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#EBCB8B]">
-              <FlaskConical className="w-3 h-3 shrink-0" />
-              <span className="truncate">QC Verified</span>
-            </span>
-          </div>
         </div>
 
         {/* Card Content */}
@@ -268,7 +256,6 @@ const Product3DCard: React.FC<{
               <h2 className="font-serif-royal text-2xl font-semibold text-[#4A0E1A] leading-tight group-hover:text-[#8B1E2D] transition-colors">
                 {product.displayTitle}
               </h2>
-              <BadgeCheck className="w-4 h-4 text-[#C9A24B] shrink-0" aria-hidden="true" />
             </div>
 
             <p className="mt-1.5 text-xs text-[#3A1A12]/80 leading-relaxed line-clamp-2">
@@ -825,73 +812,6 @@ export const AllInOneProductsView: React.FC<{
                 ))}
               </div>
             )}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          3. ALL-IN-ONE PACK SIZE & SPECIFICATION MATRIX
-      ===================================================================== */}
-      <section className="py-12 sm:py-16 bg-parchment-warm border-t border-[#C9A24B]/35">
-        <div className="w-[90%] mx-auto">
-          <ScrollReveal direction="up">
-            <div className="text-center max-w-2xl mx-auto mb-9">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8B1E2D]">
-                COMPLETE SPECIFICATION MATRIX
-              </p>
-              <h2 className="font-serif-royal font-semibold text-3xl sm:text-4xl text-[#4A0E1A] mt-2">
-                UJAS Pack Sizes &amp; <span className="italic text-[#8B1E2D]">Applications</span>
-              </h2>
-              <WheatDivider className="mt-4" />
-            </div>
-          </ScrollReveal>
-
-          <div className="overflow-x-auto rounded-2xl border border-[#C9A24B]/65 bg-[#FFFDF8] shadow-lg">
-            <table className="w-full text-left border-collapse min-w-[760px]">
-              <thead>
-                <tr className="bg-[#4A0E1A] text-[#EBCB8B] text-xs uppercase tracking-[0.14em]">
-                  <th className="py-4 px-5 font-semibold">Product</th>
-                  <th className="py-4 px-5 font-semibold">Category</th>
-                  <th className="py-4 px-5 font-semibold">Texture</th>
-                  <th className="py-4 px-5 font-semibold">Available Pack Sizes</th>
-                  <th className="py-4 px-5 font-semibold">Best For</th>
-                  <th className="py-4 px-5 font-semibold text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#C9A24B]/25 text-xs sm:text-sm text-[#3A1A12]">
-                {PRODUCTS.map((p) => (
-                  <tr key={p.slug} className="hover:bg-[#FBF5E8]/85 transition-colors">
-                    <td className="py-3.5 px-5 font-serif-royal text-lg font-semibold text-[#4A0E1A]">
-                      {p.displayTitle}
-                    </td>
-                    <td className="py-3.5 px-5 text-xs font-medium text-[#8B1E2D]">{p.category}</td>
-                    <td className="py-3.5 px-5 text-xs text-[#3A1A12]/80">{p.texture}</td>
-                    <td className="py-3.5 px-5">
-                      <div className="flex flex-wrap gap-1">
-                        {p.packSizes.map((sz) => (
-                          <span
-                            key={sz}
-                            className="rounded-full bg-[#F7EDD9] border border-[#C9A24B]/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#4A0E1A]"
-                          >
-                            {sz}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-5 text-xs text-[#3A1A12]/85">{p.bestFor}</td>
-                    <td className="py-3.5 px-5 text-right">
-                      <button
-                        type="button"
-                        onClick={() => onOpenEnquiry(p.displayTitle)}
-                        className="btn-outline-maroon rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
-                      >
-                        Enquire
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
