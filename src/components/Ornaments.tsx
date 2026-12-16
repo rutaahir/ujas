@@ -1,11 +1,13 @@
 import React from 'react';
 import { IMG_HERO } from '../data/siteData';
 import ujasOnlyLogo from '../assets/images/ujas-only-logo.png';
-import ujasCombinedLogo from '../assets/ujas-combined-logo.png';
+import araxxaLogo from '../assets/images/logos/araxxa-logo.png';
+import viyaLogo from '../assets/images/logos/viya-logo.png';
 
 /**
- * Official UJAS Brand Logo — uses the combined UJAS | Araxxa Foods | Viya Electric logo
- * when showAttribution is true (Navbar & Footer), and compact UJAS mark elsewhere.
+ * Official UJAS Brand Logo — displays the 3 original transparent logos
+ * (UJAS, Araxxa, Viya) without background when showAttribution is true (Navbar & Footer),
+ * and compact UJAS mark elsewhere.
  */
 export const UjasLogo: React.FC<{
   size?: 'sm' | 'md' | 'lg';
@@ -27,24 +29,47 @@ export const UjasLogo: React.FC<{
     if (lightText) {
       return (
         <div className="inline-flex items-center shrink-0 select-none group">
-          <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-3 border border-[#E2C282]/70 shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-[1.02]">
+          <div className="inline-flex items-center gap-3.5 sm:gap-4 rounded-xl bg-white px-4 py-2.5 border border-[#E2C282]/70 shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-[1.02]">
             <img
-              src={ujasCombinedLogo}
-              alt="UJAS — Araxxa Foods Private Limited · Viya Group of Companies"
-              className="h-10 sm:h-12 w-auto max-w-[300px] sm:max-w-[360px] object-contain"
+              src={ujasOnlyLogo}
+              alt="UJAS"
+              className="h-10 sm:h-12 w-auto object-contain"
+            />
+            <span aria-hidden="true" className="h-8 sm:h-9 w-px bg-[#C9A24B]/45 shrink-0" />
+            <img
+              src={araxxaLogo}
+              alt="Araxxa Foods Private Limited"
+              className="h-11 sm:h-13 w-auto object-contain"
+            />
+            <span aria-hidden="true" className="h-8 sm:h-9 w-px bg-[#C9A24B]/45 shrink-0" />
+            <img
+              src={viyaLogo}
+              alt="Viya Group of Companies"
+              className="h-12 sm:h-14 w-auto object-contain"
             />
           </div>
         </div>
       );
     }
 
-    // Tightly cropped (992x152) combined logo — fits perfectly within navbar height
     return (
-      <div className="inline-flex items-center shrink-0 select-none group">
+      <div className="inline-flex items-center gap-2.5 sm:gap-3.5 shrink-0 select-none group">
         <img
-          src={ujasCombinedLogo}
-          alt="UJAS — Araxxa Foods Private Limited · Viya Group of Companies"
-          className="h-10 sm:h-11 md:h-12 w-auto max-w-[260px] sm:max-w-[340px] md:max-w-[380px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]"
+          src={ujasOnlyLogo}
+          alt="UJAS"
+          className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+        <span aria-hidden="true" className="h-7 w-px bg-[#C9A24B]/45 shrink-0" />
+        <img
+          src={araxxaLogo}
+          alt="Araxxa Foods Private Limited"
+          className="h-9 sm:h-10 md:h-11 -my-0.5 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+        <span aria-hidden="true" className="h-7 w-px bg-[#C9A24B]/45 shrink-0" />
+        <img
+          src={viyaLogo}
+          alt="Viya Group of Companies"
+          className="h-11 sm:h-12 md:h-[52px] -my-1.5 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>
     );

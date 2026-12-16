@@ -569,7 +569,7 @@ export const ExportConnectSection: React.FC<{ hideConnect?: boolean }> = ({
                   >
                     <Ship className="relative z-10 w-4 h-4" aria-hidden="true" />
                     <span className="relative z-10">
-                      {quoteOpen ? 'Hide Quote Form' : 'Get Export Quote'}
+                      {quoteOpen ? 'Send Export Inquiry' : 'Get Export Quote'}
                     </span>
                     <ArrowRight
                       className={`relative z-10 w-4 h-4 transition-transform duration-300 ${
