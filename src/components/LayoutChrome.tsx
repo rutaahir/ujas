@@ -289,7 +289,7 @@ export const Header: React.FC<{
             : 'bg-[#FAF4E6] border-b border-[#C9A24B]/25'
         }`}
       >
-        <div className="w-[92%] max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+        <div className="w-[90%] mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo (Transparent / No Background) */}
           <a
             href="#/home"
