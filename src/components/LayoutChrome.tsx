@@ -283,25 +283,25 @@ export const Header: React.FC<{
 
       <header
         ref={headerRef}
-        className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 py-3 ${
+        className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 py-2.5 sm:py-3 ${
           scrolled
             ? 'bg-[#FAF4E6]/96 backdrop-blur-md shadow-[0_10px_30px_-14px_rgba(27,53,44,0.18)] border-b border-[#C9A24B]/40'
             : 'bg-[#FAF4E6] border-b border-[#C9A24B]/25'
         }`}
       >
-        <div className="w-[90%] mx-auto flex items-center justify-between gap-4">
+        <div className="w-[92%] max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo (Transparent / No Background) */}
           <a
             href="#/home"
             onClick={closeAllMenus}
             aria-label="UJAS by Araxxa Foods Home"
-            className="shrink-0 focus-visible:outline-[#9E6B1E]"
+            className="shrink-0 flex items-center focus-visible:outline-[#9E6B1E]"
           >
             <UjasLogo size="md" lightText={false} showAttribution noBg />
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-[#4A0E1A]">
+          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-6 text-[13px] font-semibold text-[#4A0E1A]">
             <a
               href="#/home"
               data-active={activeNav === 'home'}
@@ -430,12 +430,12 @@ export const Header: React.FC<{
           </nav>
 
           {/* Actions: Search + Enquire Now + Mobile Hamburger */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search products and pages"
-              className="w-10 h-10 rounded-full border border-[#4A0E1A]/25 text-[#4A0E1A] hover:bg-[#4A0E1A] hover:text-[#FAF4E6] flex items-center justify-center transition-colors shrink-0"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#4A0E1A]/25 text-[#4A0E1A] hover:bg-[#4A0E1A] hover:text-[#FAF4E6] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -443,7 +443,7 @@ export const Header: React.FC<{
             <button
               type="button"
               onClick={() => onOpenEnquiry()}
-              className="btn-gold hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs tracking-wide whitespace-nowrap shrink-0"
+              className="btn-gold hidden sm:inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
             >
               Enquire Now
             </button>
@@ -453,9 +453,9 @@ export const Header: React.FC<{
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className="xl:hidden w-11 h-11 rounded-full border border-[#4A0E1A]/25 text-[#4A0E1A] hover:bg-[#4A0E1A] hover:text-[#FAF4E6] flex items-center justify-center shrink-0"
+              className="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#4A0E1A]/25 text-[#4A0E1A] hover:bg-[#4A0E1A] hover:text-[#FAF4E6] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>

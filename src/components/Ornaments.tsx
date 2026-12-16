@@ -29,48 +29,60 @@ export const UjasLogo: React.FC<{
     if (lightText) {
       return (
         <div className="inline-flex items-center shrink-0 select-none group">
-          <div className="inline-flex items-center gap-3.5 sm:gap-4 rounded-xl bg-white px-4 py-2.5 border border-[#E2C282]/70 shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-[1.02]">
-            <img
-              src={ujasOnlyLogo}
-              alt="UJAS"
-              className="h-10 sm:h-12 w-auto object-contain"
-            />
+          <div className="inline-flex items-center justify-center gap-3 sm:gap-4 rounded-xl bg-white px-4 py-2.5 border border-[#E2C282]/70 shadow-[0_10px_26px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:scale-[1.02]">
+            <span className="inline-flex items-center justify-center">
+              <img
+                src={ujasOnlyLogo}
+                alt="UJAS"
+                className="h-9 sm:h-11 w-auto object-contain block"
+              />
+            </span>
             <span aria-hidden="true" className="h-8 sm:h-9 w-px bg-[#C9A24B]/45 shrink-0" />
-            <img
-              src={araxxaLogo}
-              alt="Araxxa Foods Private Limited"
-              className="h-11 sm:h-13 w-auto object-contain"
-            />
+            <span className="inline-flex items-center justify-center">
+              <img
+                src={araxxaLogo}
+                alt="Araxxa Foods Private Limited"
+                className="h-10 sm:h-12 w-auto object-contain block"
+              />
+            </span>
             <span aria-hidden="true" className="h-8 sm:h-9 w-px bg-[#C9A24B]/45 shrink-0" />
-            <img
-              src={viyaLogo}
-              alt="Viya Group of Companies"
-              className="h-12 sm:h-14 w-auto object-contain"
-            />
+            <span className="inline-flex items-center justify-center">
+              <img
+                src={viyaLogo}
+                alt="Viya Group of Companies"
+                className="h-11 sm:h-13 w-auto object-contain block"
+              />
+            </span>
           </div>
         </div>
       );
     }
 
     return (
-      <div className="inline-flex items-center gap-2.5 sm:gap-3.5 shrink-0 select-none group">
-        <img
-          src={ujasOnlyLogo}
-          alt="UJAS"
-          className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-        />
-        <span aria-hidden="true" className="h-7 w-px bg-[#C9A24B]/45 shrink-0" />
-        <img
-          src={araxxaLogo}
-          alt="Araxxa Foods Private Limited"
-          className="h-9 sm:h-10 md:h-11 -my-0.5 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-        />
-        <span aria-hidden="true" className="h-7 w-px bg-[#C9A24B]/45 shrink-0" />
-        <img
-          src={viyaLogo}
-          alt="Viya Group of Companies"
-          className="h-11 sm:h-12 md:h-[52px] -my-1.5 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+      <div className="inline-flex items-center justify-start gap-2 sm:gap-3 shrink-0 select-none group">
+        <span className="inline-flex items-center justify-center">
+          <img
+            src={ujasOnlyLogo}
+            alt="UJAS"
+            className="h-6 sm:h-8 md:h-9 w-auto object-contain block transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </span>
+        <span aria-hidden="true" className="h-5 sm:h-7 w-px bg-[#C9A24B]/45 shrink-0" />
+        <span className="inline-flex items-center justify-center">
+          <img
+            src={araxxaLogo}
+            alt="Araxxa Foods Private Limited"
+            className="h-7 sm:h-9 md:h-10 w-auto object-contain block transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </span>
+        <span aria-hidden="true" className="h-5 sm:h-7 w-px bg-[#C9A24B]/45 shrink-0" />
+        <span className="inline-flex items-center justify-center">
+          <img
+            src={viyaLogo}
+            alt="Viya Group of Companies"
+            className="h-8 sm:h-10 md:h-11 w-auto object-contain block transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </span>
       </div>
     );
   }
