@@ -526,24 +526,24 @@ export const HeroSection: React.FC = () => {
               </a>
             </motion.div>
 
-            {/* Mobile Frameless Animated Quality Promise Icons */}
-            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 md:hidden">
+            {/* Mobile Quality Promise Cards */}
+            <div className="mt-8 grid grid-cols-2 gap-2.5 md:hidden">
               {HERO_PROMISE_ITEMS.map((item, idx) => {
                 const Icon = item.Icon;
                 return (
                   <div
                     key={item.id}
-                    className="flex items-center gap-3 last:col-span-2 last:justify-center"
+                    className="flex items-center gap-2.5 rounded-2xl bg-[#FAF4E6]/90 backdrop-blur-md border border-[#C9A24B]/45 px-3 py-2.5 shadow-[0_6px_18px_rgba(46,7,16,0.12)] last:col-span-2 last:justify-center last:max-w-[230px] last:mx-auto last:w-full"
                   >
                     <motion.div
-                      animate={{ y: [0, -3, 0] }}
+                      animate={{ y: [0, -2, 0] }}
                       transition={{
                         duration: 3 + idx * 0.2,
                         repeat: Infinity,
                         ease: 'easeInOut',
                         delay: idx * 0.15,
                       }}
-                      className="relative w-10 h-10 shrink-0 rounded-full bg-[#4A0E1A]/95 border border-[#D9B26A]/75 text-[#EBCB8B] flex items-center justify-center shadow-lg"
+                      className="relative w-9 h-9 shrink-0 rounded-full bg-[#4A0E1A] border border-[#D9B26A]/75 text-[#EBCB8B] flex items-center justify-center shadow-sm"
                     >
                       <motion.span
                         aria-hidden="true"
@@ -553,11 +553,11 @@ export const HeroSection: React.FC = () => {
                       />
                       <Icon className="w-4 h-4" strokeWidth={1.9} />
                     </motion.div>
-                    <div className="leading-tight drop-shadow-[0_1px_2px_rgba(255,252,244,0.9)]">
-                      <span className="block text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8B1E2D]">
+                    <div className="min-w-0 leading-tight">
+                      <span className="block text-[9px] font-bold uppercase tracking-[0.11em] text-[#8B1E2D] truncate">
                         {item.line1}
                       </span>
-                      <span className="block font-serif-royal text-[14.5px] font-semibold text-[#3C0914]">
+                      <span className="block font-serif-royal text-[13.5px] font-semibold text-[#3C0914] truncate">
                         {item.line2}
                       </span>
                     </div>
