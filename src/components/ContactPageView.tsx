@@ -438,7 +438,6 @@ export const ContactPageView: React.FC<{
                             id="ct-phone"
                             type="tel"
                             required
-                            placeholder="+91 98XXX XXXXX"
                             value={form.phone}
                             onChange={(e) => setForm({ ...form, phone: e.target.value })}
                             className="w-full px-3.5 py-2.5 rounded-lg bg-white/95 border border-[#DEC087]/80 text-sm text-[#3A1A12] placeholder-[#7A5D4F]/45 focus:outline-none focus:border-[#9E2133] focus:ring-2 focus:ring-[#DFB565]/35"

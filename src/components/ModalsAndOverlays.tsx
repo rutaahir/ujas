@@ -300,7 +300,6 @@ export const EnquiryModal: React.FC<{
                     required
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+91 98242 58000"
                     className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#C9A24B]/55 text-sm"
                   />
                   {errors.phone && <p className="text-xs text-[#8B1E2D] mt-1">{errors.phone}</p>}
